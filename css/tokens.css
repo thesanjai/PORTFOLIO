@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Design Tokens — Wizarding World Portfolio (Sanjai S)
+   Themes:
+     - Nox (Default Dark Mode): Midnight Navy, Dark Parchment, Antique Gold, Slytherin Emerald
+     - Lumos (Light Mode): Aged Parchment, Warm Vellum, Espresso Ink, Bronze Gold, Slytherin Emerald
+   ========================================================================== */
+
+:root,
+[data-theme="nox"] {
+  color-scheme: dark;
+
+  /* --- Typography --- */
+  --font-display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'EB Garamond', 'IM Fell English', Georgia, serif;
+  --font-hand: 'Caveat', 'Homemade Apple', cursive;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* --- Fluid Type Scale --- */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.975rem);
+  --text-base: clamp(1.05rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lg: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+  --text-xl: clamp(1.45rem, 1.3rem + 0.75vw, 1.85rem);
+  --text-2xl: clamp(1.85rem, 1.55rem + 1.4vw, 2.6rem);
+  --text-3xl: clamp(2.35rem, 1.85rem + 2.4vw, 3.75rem);
+
+  /* --- Core Palette: Nox (Midnight Navy & Antique Gold) --- */
+  --bg-abyss: #070b14;
+  --bg-primary: #070b14;
+  --bg-secondary: #0d1526;
+  --bg-card: #131b2e;
+  --bg-card-elevated: #19233b;
+  --bg-card-hover: #1d2945;
+  --bg-parchment: #151e33;
+  --bg-parchment-alt: #10182b;
+  --bg-glass: rgba(13, 21, 38, 0.84);
+  --bg-overlay: rgba(5, 8, 16, 0.84);
+
+  /* --- Ink & Text (WCAG AA/AAA on #070b14 and #131b2e) --- */
+  --text-primary: #f1e3c0;     /* Contrast ~13.0:1 on #131b2e */
+  --text-secondary: #d7c79e;   /* Contrast ~9.8:1 on #131b2e */
+  --text-muted: #b0a07a;       /* Contrast ~6.2:1 on #131b2e */
+  --text-inverse: #120d08;
+
+  /* --- Antique Gold & Brass --- */
+  --gold-primary: #d4af37;     /* Contrast ~7.5:1 on #131b2e */
+  --gold-bright: #e8c86b;      /* Contrast ~9.8:1 on #131b2e */
+  --gold-muted: #a68524;
+  --gold-dim: rgba(212, 175, 55, 0.16);
+  --gold-border: rgba(212, 175, 55, 0.34);
+  --gold-border-strong: rgba(232, 200, 107, 0.62);
+
+  /* --- Slytherin Emerald-and-Gold Accents --- */
+  --emerald-primary: #1b6b45;
+  --emerald-bright: #2e9e68;
+  --emerald-glow: rgba(46, 158, 104, 0.28);
+  --emerald-surface: rgba(27, 107, 69, 0.22);
+  --emerald-border: rgba(46, 158, 104, 0.45);
+
+  /* --- Slytherin Serpent Theme Tokens --- */
+  --snake-deep: #0b3d2e;
+  --snake-emerald: #1a5c3a;
+  --snake-silver: #c0c0c0;
+  --snake-obsidian: #070a0d;
+  --snake-glow: rgba(26, 92, 58, 0.55);
+
+  /* --- Semantic & Accent Tokens --- */
+  --accent-crimson: #9e2a2b;
+  --accent-crimson-bright: #c94143;
+  --accent-wax: #8b1e24;
+  --accent-wax-highlight: #b8333a;
+  --accent-candle: #ffcf70;
+  --accent-candle-core: #fff4d1;
+  --focus-ring: #e8c86b;
+
+  /* --- Newspaper (Daily Prophet) Surface --- */
+  --prophet-bg: #181f2c;
+  --prophet-ink: #efe2c1;
+  --prophet-rule: rgba(212, 175, 55, 0.4);
+
+  /* --- House Color Tokens --- */
+  --house-gryffindor: #7f0909;
+  --house-gryffindor-accent: #d3a625;
+  --house-slytherin: #1a472a;
+  --house-slytherin-emerald: #1b6b45;
+  --house-slytherin-accent: #c0c7ce;
+  --house-ravenclaw: #0e1a40;
+  --house-ravenclaw-accent: #946b2d;
+  --house-hufflepuff: #ecb939;
+  --house-hufflepuff-accent: #372e29;
+
+  /* --- Borders & Dividers --- */
+  --border-subtle: rgba(241, 227, 192, 0.12);
+  --border-ornate: rgba(212, 175, 55, 0.38);
+
+  /* --- Shadows & Glows --- */
+  --shadow-sm: 0 4px 12px rgba(3, 6, 14, 0.45);
+  --shadow-md: 0 10px 28px rgba(3, 6, 14, 0.58);
+  --shadow-lg: 0 20px 52px rgba(2, 5, 12, 0.72);
+  --shadow-gold: 0 0 24px rgba(212, 175, 55, 0.22);
+  --shadow-emerald: 0 0 24px rgba(46, 158, 104, 0.24);
+  --shadow-parchment-inset: inset 0 0 42px rgba(4, 7, 15, 0.75);
+
+  /* --- Spacing Scale --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* --- Layout & Radii --- */
+  --container-max: 1200px;
+  --nav-height: 76px;
+  --section-py: clamp(4rem, 7vw, 6.5rem);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-arch: 140px 140px 14px 14px;
+  --radius-pill: 9999px;
+
+  /* --- Z-Index Layers --- */
+  --z-atmosphere: 2;
+  --z-base: 4;
+  --z-candles: 5;
+  --z-sticky: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-lightbox: 90;
+  --z-loader: 100;
+  --z-cursor: 120;
+
+  /* --- Transitions --- */
+  --ease-magic: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-magic);
+  --transition-base: 300ms var(--ease-magic);
+  --transition-slow: 550ms var(--ease-magic);
+}
+
+/* ==========================================================================
+   Light Mode: Lumos (Aged Parchment & Rich Bronze-Gold)
+   ========================================================================== */
+
+[data-theme="lumos"] {
+  color-scheme: light;
+
+  --bg-abyss: #e7d4a8;
+  --bg-primary: #f1e3c0;
+  --bg-secondary: #f7eed6;
+  --bg-card: #fbf5e6;
+  --bg-card-elevated: #fffaf0;
+  --bg-card-hover: #fffdf7;
+  --bg-parchment: #f4e8ca;
+  --bg-parchment-alt: #ebd9b0;
+  --bg-glass: rgba(247, 238, 214, 0.9);
+  --bg-overlay: rgba(24, 17, 11, 0.72);
+
+  /* --- Ink & Text (High WCAG AA/AAA contrast on parchment) --- */
+  --text-primary: #1e1610;     /* Contrast ~14.7:1 on #fbf5e6 */
+  --text-secondary: #3f2f22;   /* Contrast ~10.2:1 on #fbf5e6 */
+  --text-muted: #5c4836;       /* Contrast ~6.8:1 on #fbf5e6 */
+  --text-inverse: #fbf5e6;
+
+  /* --- Rich Antique Bronze-Gold (WCAG AA >= 4.5:1 on #f1e3c0 & #fbf5e6) --- */
+  --gold-primary: #7a5a12;     /* Contrast ~4.88:1 on #f1e3c0, ~5.75:1 on #fbf5e6 */
+  --gold-bright: #66490b;      /* Deeper contrast ~6.5:1 for hover/text */
+  --gold-muted: #8f6b1b;
+  --gold-dim: rgba(122, 90, 18, 0.12);
+  --gold-border: rgba(122, 90, 18, 0.36);
+  --gold-border-strong: rgba(102, 73, 11, 0.65);
+
+  /* --- Slytherin Emerald on Parchment --- */
+  --emerald-primary: #145a3a;  /* Contrast ~6.8:1 on #f1e3c0 */
+  --emerald-bright: #1b6b45;
+  --emerald-glow: rgba(20, 90, 58, 0.16);
+  --emerald-surface: rgba(20, 90, 58, 0.1);
+  --emerald-border: rgba(20, 90, 58, 0.38);
+
+  /* --- Slytherin Serpent Theme Tokens (Lumos-safe contrast) --- */
+  --snake-deep: #0b3d2e;
+  --snake-emerald: #1a5c3a;
+  --snake-silver: #5e666e;
+  --snake-obsidian: #070a0d;
+  --snake-glow: rgba(26, 92, 58, 0.26);
+
+  --accent-crimson: #821b1e;
+  --accent-crimson-bright: #a3262a;
+  --accent-wax: #7a181e;
+  --accent-wax-highlight: #9c242b;
+  --accent-candle: #e29b2d;
+  --accent-candle-core: #fff0c2;
+  --focus-ring: #7a5a12;
+
+  /* --- Newspaper (Daily Prophet) Surface --- */
+  --prophet-bg: #efe1be;
+  --prophet-ink: #1e1610;
+  --prophet-rule: rgba(63, 47, 34, 0.38);
+
+  --border-subtle: rgba(30, 22, 16, 0.13);
+  --border-ornate: rgba(122, 90, 18, 0.42);
+
+  --shadow-sm: 0 3px 10px rgba(45, 31, 16, 0.09);
+  --shadow-md: 0 10px 24px rgba(45, 31, 16, 0.14);
+  --shadow-lg: 0 18px 44px rgba(34, 22, 10, 0.2);
+  --shadow-gold: 0 4px 18px rgba(122, 90, 18, 0.18);
+  --shadow-emerald: 0 4px 18px rgba(20, 90, 58, 0.16);
+  --shadow-parchment-inset: inset 0 0 38px rgba(124, 88, 38, 0.22);
+}

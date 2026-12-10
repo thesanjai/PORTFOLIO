@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140" role="img" aria-label="Minimalist Emerald Serpent Crest">
+  <defs>
+    <linearGradient id="emeraldShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f5c3e"/>
+      <stop offset="55%" stop-color="#113825"/>
+      <stop offset="100%" stop-color="#081d13"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3da8b"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8c6b17"/>
+    </linearGradient>
+    <linearGradient id="serpentBody" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#e8c86b"/>
+      <stop offset="50%" stop-color="#b8942e"/>
+      <stop offset="100%" stop-color="#2e9e68"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer heraldic shield -->
+  <path d="M16 18 L60 8 L104 18 L104 68 C104 98 84 120 60 132 C36 120 16 98 16 68 Z"
+        fill="url(#emeraldShield)" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Inner border -->
+  <path d="M23 23.5 L60 15 L97 23.5 L97 67 C97 93 80 112 60 123 C40 112 23 93 23 67 Z"
+        fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- Subtle diagonal emerald facets -->
+  <path d="M23 67 L60 15 L60 123 C40 112 23 93 23 67 Z" fill="#2e9e68" fill-opacity="0.1"/>
+
+  <!-- Minimalist coiled S-curve serpent -->
+  <path d="M68 33 C52 29 41 37 42 47 C43 58 75 56 76 70 C77 83 45 84 44 97 C43 105 53 111 66 109"
+        fill="none" stroke="url(#serpentBody)" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Serpent inner spine highlight -->
+  <path d="M67 33 C53 30 43 37 44 47 C45 56 73 56 74 70 C75 81 47 84 46 97"
+        fill="none" stroke="#fff3c4" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Stylized serpent head & eye -->
+  <path d="M64 29 C72 27 80 30 82 35 C78 39 70 40 64 37 Z" fill="#e8c86b" stroke="#081d13" stroke-width="1"/>
+  <circle cx="74" cy="33" r="1.4" fill="#081d13"/>
+  <!-- Forked tongue -->
+  <path d="M82 35 L87 35 M87 35 L90 32.5 M87 35 L90 37.5" stroke="#d4af37" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Tapered tail tip -->
+  <path d="M65 109 C71 108 75 105 78 101" fill="none" stroke="#2e9e68" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Top star accent -->
+  <path d="M60 19 L61.5 23 L65.5 24.5 L61.5 26 L60 30 L58.5 26 L54.5 24.5 L58.5 23 Z" fill="#f3da8b" opacity="0.85"/>
+</svg>

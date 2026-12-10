@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Arcane Wand and Four-Point Star Emblem">
+  <defs>
+    <radialGradient id="navyBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#14203b"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e8c86b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldShaft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b6914"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#f7e39c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight navy medallion -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#navyBg)" stroke="#d4af37" stroke-width="2"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="11" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Soft star aura -->
+  <circle cx="43" cy="20" r="14" fill="url(#starGlow)"/>
+
+  <!-- Diagonal wand shaft (bottom-left to top-right) -->
+  <path d="M13 51 L41.5 21.5" stroke="url(#goldShaft)" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Wand handle / pommel rings -->
+  <path d="M12.5 51.5 L20 44" stroke="#9e7a1f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="12.5" cy="51.5" r="2.6" fill="#d4af37"/>
+  <path d="M19.2 42.6 L21.4 44.8" stroke="#f7e39c" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Four-point star at wand tip -->
+  <path d="M43 9 L45.8 17.2 L54 20 L45.8 22.8 L43 31 L40.2 22.8 L32 20 L40.2 17.2 Z" fill="#f7e39c" stroke="#d4af37" stroke-width="0.9" stroke-linejoin="round"/>
+
+  <!-- Subtle companion sparkles -->
+  <path d="M23 18 L24 20.5 L26.5 21.5 L24 22.5 L23 25 L22 22.5 L19.5 21.5 L22 20.5 Z" fill="#e8c86b" opacity="0.85"/>
+  <circle cx="49" cy="36" r="1.4" fill="#e8c86b" opacity="0.8"/>
+  <circle cx="31" cy="48" r="1.1" fill="#d4af37" opacity="0.65"/>
+</svg>

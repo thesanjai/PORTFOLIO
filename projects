@@ -1,0 +1,58 @@
+Secret Chat | Real-Time Anonymous Chat Application
+
+Built a real-time, no-login chat platform where users create or join temporary rooms using a unique 6-digit code. The app supports any number of participants per room, code sharing, and instant messaging over WebSockets. Rooms are history-less by design: messages are relayed and never stored, and users cannot view past conversations after leaving. Each room is automatically terminated 5 minutes after the last participant leaves. Implemented using [Node.js, Express, Socket.IO, React, adjust to your stack], with in-memory session management and automated room-lifecycle handling.
+
+Two tips:
+
+Replace the bracketed stack with what you actually used.
+If you added extras like rate limiting on join attempts, anonymous nicknames, or encryption, add a short clause for each (for example, "with rate limiting to prevent code brute-forcing"), since these stand out to interviewers. Only list what you've built, because you may get asked about it.
+
+Online Proctoring System
+Built an AI-driven proctoring system using Python and React.js that flags malpractice in real time through multi-face detection, eye-movement tracking, and physical monitor detection.
+Used computer vision models [OpenCV / MediaPipe / YOLO / dlib] to process webcam streams with [X] ms latency per frame.
+Designed a gaze-tracking module that detects sustained off-screen attention and logs timestamped violations for examiner review.
+Developed a React dashboard where administrators can view live alerts and session reports, and architected the backend for concurrent exam sessions.
+HR Flow Manager
+Built a LinkedIn-style HR management platform for assigning, tracking, and managing job roles and employee workflows.
+Implemented role-based access control (RBAC) so HR admins, managers, and employees each see only the features they are permitted to use.
+Designed structured task pipelines with status tracking (assigned, in progress, completed) to improve visibility into workflows.
+Built using [React / Node.js / database] with REST APIs and secure authentication [JWT].
+Vizh AI Bot
+Designed a Udemy-style UI/UX for an AI chatbot platform, structuring interactions as course-style learning flows.
+Built responsive, reusable frontend components [React / Tailwind] optimized for long-session usage, including persistent chat context and smooth scrolling.
+Improved engagement and usability through progress indicators, organized content navigation, and a clean layout.
+Integrated the chatbot with [LLM API / backend] for real-time responses.
+Voice-Controlled Robotic Arm with Secure Access
+Developed a voice-controlled robotic arm that maps spoken commands to precise motor movements using [Arduino / Raspberry Pi].
+Integrated Google Gemini-based authentication so only verified users can issue commands, preventing unauthorized operation.
+Implemented speech-to-command processing [Speech Recognition API] with validation to reject ambiguous or unsafe instructions.
+Combined robotics, AI, and access control into a working end-to-end prototype.
+Responsive Landing Page
+Built a fully responsive landing page in Vue.js that works across mobile, tablet, and desktop.
+Applied performance optimizations such as lazy loading, image compression, and component reuse [Lighthouse score: X].
+Followed modern UI/UX principles, including consistent typography, spacing, and accessible color contrast.
+Used mobile-first CSS [Flexbox / Grid / Tailwind] with cross-browser testing.
+Industrial Manipulator Development
+Designed and built an industrial robotic manipulator using Arduino and motors [X degrees of freedom].
+Modeled and simulated forward and inverse kinematics in MATLAB to evaluate motion accuracy before physical implementation.
+Tuned motor control and joint movement based on simulation results to improve positioning accuracy and smoothness.
+Integrated hardware, control logic, and simulation into one validated working system.
+Smart Light System (IoT 4.0)
+Engineered an IoT smart lighting system that automates light control through sensor-based object detection.
+Logged usage duration, power consumption, and timestamps to the cloud [Firebase / ThingSpeak / AWS IoT] for analysis.
+Used the collected data to identify usage patterns and reduce energy waste, targeting [X%] estimated savings.
+Built using [ESP32 / NodeMCU] with [PIR / ultrasonic] sensors and MQTT/HTTP communication.
+Echocardiogram Left Ventricular Segmentation System
+Built a deep learning model to segment the left ventricle from echocardiogram videos and predict ejection fraction (EF).
+Developed a medical video preprocessing pipeline covering frame extraction, normalization, and augmentation on [EchoNet-Dynamic / dataset name].
+Trained [U-Net / 3D CNN] and evaluated it with [Dice score / MAE for EF], reaching [X].
+Focused on clinical relevance by validating EF predictions against ground-truth annotations.
+Chronic Kidney Disease Prediction System
+Developed a machine learning model for early CKD detection from structured clinical data, reaching [X%] accuracy and [recall/F1].
+Performed data cleaning, missing-value imputation, feature selection, and model comparison [Random Forest / XGBoost / Logistic Regression].
+Deployed the model as a web application [Flask / FastAPI / Streamlit] where users enter patient parameters and get instant predictions.
+Prioritized recall to minimize missed diagnoses, in line with clinical use.
+Tips
+Add numbers wherever you can. Accuracy, latency, users, or percentage improvements make bullets much stronger.
+Keep it to 2 or 3 bullets per project on a one-page resume, and pick the projects most relevant to the role. The Proctoring System, CKD Prediction, and Echocardiogram projects are your strongest for AI/ML roles. HR Flow Manager and Secret Chat suit full-stack roles.
+Group by theme if space is tight (for example, "AI/ML Projects", "Full-Stack Projects", "Robotics & IoT").

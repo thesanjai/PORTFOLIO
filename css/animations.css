@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Animations & Magical Keyframes
+   All animations are cleanly disabled under prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+/* --- Great Hall Floating Candles & Flame Flicker --- */
+@keyframes candleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 8px var(--accent-candle));
+  }
+  25% {
+    transform: scale(1.08, 0.94) rotate(3deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px var(--accent-candle));
+  }
+  50% {
+    transform: scale(0.95, 1.07) rotate(-1deg);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 6px var(--accent-candle));
+  }
+  75% {
+    transform: scale(1.04, 0.97) rotate(2deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 10px var(--accent-candle));
+  }
+}
+
+/* --- Moving Portrait Breathing & Candlelight Glow --- */
+@keyframes portraitBreathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.022) translateY(-3px);
+  }
+}
+
+@keyframes portraitGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 18px 46px rgba(2, 5, 12, 0.65),
+      0 0 22px rgba(212, 175, 55, 0.22),
+      0 0 42px rgba(46, 158, 104, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 20px 52px rgba(2, 5, 12, 0.72),
+      0 0 34px rgba(232, 200, 107, 0.34),
+      0 0 58px rgba(46, 158, 104, 0.22);
+  }
+}
+
+/* --- Platform 9¾ Trolley Roll & Brick Mist --- */
+@keyframes trolleyRoll {
+  0% {
+    transform: translateX(-12%) translateY(0);
+  }
+  25% {
+    transform: translateX(22%) translateY(-2px);
+  }
+  50% {
+    transform: translateX(52%) translateY(0);
+  }
+  75% {
+    transform: translateX(78%) translateY(-2px);
+  }
+  100% {
+    transform: translateX(108%) translateY(0);
+  }
+}
+
+@keyframes magicPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+/* --- Sorting Hat Wobble & Thinking State --- */
+@keyframes hatWobble {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-3.5deg) translateY(-3px);
+  }
+  45% {
+    transform: rotate(3deg) translateY(-5px);
+  }
+  70% {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+}
+
+@keyframes hatThink {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+}
+
+/* --- Potions Classroom: Liquid Fill, Wave & Bubbles --- */
+@keyframes potionFill {
+  from {
+    height: 0%;
+  }
+  to {
+    height: var(--fill-level, 80%);
+  }
+}
+
+@keyframes potionBubble {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-56px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes liquidWave {
+  0%,
+  100% {
+    transform: translateX(-6%) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateX(6%) rotate(1.5deg);
+  }
+}
+
+/* --- Marauder's Map Footsteps Fade-In --- */
+@keyframes footstepReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(6px);
+  }
+  35% {
+    opacity: 0.95;
+    transform: scale(1.05) translateY(0);
+  }
+  100% {
+    opacity: 0.72;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --- Daily Prophet Shimmer & Moving Photo --- */
+@keyframes prophetShimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+@keyframes prophetFloat {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.03) translate3d(0, -3px, 0);
+  }
+}
+
+/* Living Wizarding-World Newspaper Moving Photo (cleanly contained crop) */
+@keyframes prophetPhotoMove {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.06) translate3d(-1%, -0.6%, 0) rotate(-0.4deg);
+  }
+  50% {
+    transform: scale(1.05) translate3d(0.9%, -1%, 0) rotate(0.4deg);
+  }
+  75% {
+    transform: scale(1.07) translate3d(-0.5%, 0.6%, 0) rotate(-0.25deg);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+/* Two Walking King Footprints Alternating Stride */
+@keyframes kingStrideLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-14deg) scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translateY(-6px) rotate(-18deg) scale(1.08);
+    opacity: 0.55;
+  }
+}
+
+@keyframes kingStrideRight {
+  0%,
+  100% {
+    transform: translateY(-6px) rotate(18deg) scale(1.08);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(0) rotate(14deg) scale(1);
+    opacity: 0.96;
+  }
+}
+
+/* --- Owl Post Flyby --- */
+@keyframes owlFlyby {
+  0% {
+    transform: translate3d(-15vw, 18px, 0) scale(0.75) rotate(-6deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  45% {
+    transform: translate3d(42vw, -22px, 0) scale(1) rotate(2deg);
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(112vw, -48px, 0) scale(0.8) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* --- Modals & Lightbox Transitions --- */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes parchmentUnfurl {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Wand Spark Particle Fade --- */
+@keyframes sparkFade {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(0.15);
+  }
+}
+
+/* --- Slytherin Serpent Slither & 3D Loader HUD Animations --- */
+@keyframes snakeSlither {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes snakeGlide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes snakeAuraPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(26, 92, 58, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(26, 92, 58, 0.65), 0 0 10px rgba(192, 192, 192, 0.28);
+  }
+}
+
+@keyframes loaderBeamShimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+/* --- Utility Animation Hooks --- */
+.animate-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+.animate-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .candle,
+  .candle-flame,
+  .portrait-frame,
+  .portrait-img,
+  .hat-svg-wrap,
+  .potion-liquid,
+  .potion-bubbles span,
+  .footstep,
+  .prophet-moving-img,
+  .prophet-moving-img img,
+  .prophet-moving-frame img,
+  .owl-flyby,
+  .loader-trolley,
+  .snake-nav-coil path,
+  .snake-divider-svg path,
+  .snake-frame-svg path,
+  .mirror-serpents-svg path,
+  .year-spiral-dial,
+  #blackhole-canvas,
+  .king-footprint,
+  .king-footprint--left,
+  .king-footprint--right,
+  .snake-scroll-head,
+  .snake-scroll-fill,
+  #hero-snake-edge,
+  #footer-snake-stage {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,873 @@
+{
+  "_meta": {
+    "owner": "Sanjai S",
+    "generatedAt": "2026-12-10",
+    "primarySource": "Sanjai S.pdf",
+    "secondarySources": [
+      "Sanjai S Resume.pdf",
+      "linkedin resume.pdf",
+      "projects",
+      "certificates/names-of-othercertificates",
+      "certificates/*"
+    ],
+    "privacy": {
+      "phoneOmitted": true,
+      "note": "Raw phone number is intentionally omitted from public portfolio-data.json fields and remains available only inside the downloadable Sanjai S.pdf."
+    },
+    "conflictsResolved": [
+      {
+        "topic": "Degree & Minor Specialization",
+        "sources": ["Sanjai S.pdf", "Sanjai S Resume.pdf", "linkedin resume.pdf"],
+        "conflict": "linkedin resume.pdf headline reads 'B.Tech CSBS (Hons.) with M.S. in Robotics & Automation', whereas its Education section and both resume PDFs state 'Minor in Robotics and Automation' / 'Minor Specialization in Robotics & Automation'.",
+        "resolution": "Used 'B.Tech, Computer Science and Business Systems (Honours)' with 'Minor in Robotics and Automation' from Sanjai S.pdf (primary source)."
+      },
+      {
+        "topic": "CGPA Precision",
+        "sources": ["Sanjai S.pdf", "Sanjai S Resume.pdf", "linkedin resume.pdf"],
+        "conflict": "Sanjai S.pdf reports CGPA 8.77; Sanjai S Resume.pdf reports 8.772; linkedin resume.pdf omits CGPA.",
+        "resolution": "Used 8.77 as the headline CGPA per Sanjai S.pdf and preserved 8.772 as the exact detail note."
+      },
+      {
+        "topic": "Education Scope",
+        "sources": ["Sanjai S.pdf", "Sanjai S Resume.pdf", "linkedin resume.pdf"],
+        "conflict": "Sanjai S.pdf lists only SASTRA University, whereas Sanjai S Resume.pdf and linkedin resume.pdf also include Sri Vidya Mandir Senior Secondary School (CBSE), Thirukoilur.",
+        "resolution": "Included both SASTRA University and Sri Vidya Mandir Senior Secondary School (HSC 91.8% 2022, SSLC 91.4% 2020) per user decision."
+      },
+      {
+        "topic": "Work Experience Titles & Company Spelling",
+        "sources": ["Sanjai S.pdf", "Sanjai S Resume.pdf", "linkedin resume.pdf"],
+        "conflict": "Motorq is 'Technical Support Engineer Intern' in both resume PDFs vs 'Technical Support Engineer' on LinkedIn; Zoho Payments is 'Backend Engineer Intern' at 'Zoho Payments' vs 'BackEnd Developer' at 'Zoho' on LinkedIn; Vizh AI is 'Software Engineer Intern' vs 'SWE Intern' vs 'Software Engineer'; GENEWORKS AI vs 'GeneWorks AI'.",
+        "resolution": "Used titles and company names from Sanjai S.pdf (primary source), and gap-filled city/region locations from linkedin resume.pdf (Texas, United States; Chennai, Tamil Nadu, India; Kumbakonam, Tamil Nadu, India)."
+      },
+      {
+        "topic": "MCP Bootcamp Certificate Deduplication",
+        "sources": ["Sanjai S.pdf", "Sanjai S Resume.pdf", "certificates/names-of-othercertificates"],
+        "conflict": "Sanjai S.pdf and Sanjai S Resume.pdf list 'Next-Gen AI Agents with MCP (Udemy)' / 'Next-Gen AI Agents with MCP - Udemy', while certificates/names-of-othercertificates lists 'Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP'.",
+        "resolution": "Treated both as the same Udemy MCP Bootcamp course and deduplicated to 'Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP' in names-of-othercertificates.txt and certificates.other."
+      },
+      {
+        "topic": "Udemy Visual Certificates vs Resume Shorthand",
+        "sources": ["Sanjai S Resume.pdf", "linkedin resume.pdf", "certificates/C-programming.pdf", "certificates/DSA.pdf"],
+        "conflict": "Sanjai S Resume.pdf lists 'Data Structures and Algorithms in C – Udemy', whereas certificates/DSA.pdf is titled 'Mastering Data Structures & Algorithms using C and C++'. linkedin resume.pdf lists 'C-Programming', whereas certificates/C-programming.pdf is titled 'C Programming for College Students'.",
+        "resolution": "Used exact official titles from the certificate PDFs in the visual certificates list and excluded them from names-of-othercertificates.txt to avoid duplication."
+      },
+      {
+        "topic": "Selfmade Ninja Academy Certificates vs Resume Shorthand",
+        "sources": ["Sanjai S Resume.pdf", "linkedin resume.pdf", "certificates/Completion_*.png"],
+        "conflict": "Sanjai S Resume.pdf lists 'Ethical Hacking & Cyber Security – Selfmade Ninja Academy', while certificates/ has Completion_LahtpLegacy.png ('LAHTP - LEGACY') and Completion_LAHTP_Advanced.png ('LAHTP Advance').",
+        "resolution": "Used exact certificate image titles ('LAHTP Advance', 'LAHTP - LEGACY', 'Advanced Web Hacking') in the visual gallery and kept them out of names-of-othercertificates.txt."
+      },
+      {
+        "topic": "Typography & Spelling Fixes from LinkedIn PDF",
+        "sources": ["linkedin resume.pdf"],
+        "conflict": "linkedin resume.pdf contains typos: 'Reserch' (SASTRA), 'Ks Uphaar' (alongside 'KS Upahaar'), and 'school for differently abled'.",
+        "resolution": "Corrected to 'Research', 'KS Upahaar', and 'schools for differently abled'."
+      }
+    ],
+    "todos": [
+      {
+        "section": "projects",
+        "itemId": "secret-chat",
+        "itemTitle": "Secret Chat | Real-Time Anonymous Chat Application",
+        "missingFields": ["techStack", "extras", "githubUrl", "liveUrl"],
+        "message": "TODO: Confirm exact tech stack (e.g., Node.js, Express, Socket.IO, React), optional extras (rate limiting, anonymous nicknames, encryption), and add repo/live URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "online-proctoring-system",
+        "itemTitle": "Online Proctoring System",
+        "missingFields": ["cvModels", "latencyMs", "githubUrl", "liveUrl"],
+        "message": "TODO: Specify CV models (OpenCV / MediaPipe / YOLO / dlib), measured frame latency ([X] ms), and add repo/live URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "hr-flow-manager",
+        "itemTitle": "HR Flow Manager",
+        "missingFields": ["authMechanism", "githubUrl", "liveUrl"],
+        "message": "TODO: Confirm authentication mechanism (e.g., JWT / Supabase Auth) and add repo/live URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "vizh-ai-bot",
+        "itemTitle": "Vizh AI Bot",
+        "missingFields": ["cssFramework", "metrics", "githubUrl", "liveUrl"],
+        "message": "TODO: Confirm CSS framework (e.g., Tailwind CSS), any verified UI/engagement numbers, and add repo/live URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "voice-controlled-robotic-arm",
+        "itemTitle": "Voice-Controlled Robotic Arm with Secure Access",
+        "missingFields": ["hardwareController", "speechApi", "githubUrl", "demoUrl"],
+        "message": "TODO: Specify microcontroller/SBC (Arduino or Raspberry Pi), Speech Recognition library/API, and add repo/demo URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "responsive-landing-page",
+        "itemTitle": "Responsive Landing Page",
+        "missingFields": ["lighthouseScore", "cssApproach", "githubUrl", "liveUrl"],
+        "message": "TODO: Add measured Lighthouse score ([X]), specify CSS approach (Flexbox / Grid / Tailwind), and add repo/live URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "industrial-manipulator",
+        "itemTitle": "Industrial Manipulator Development",
+        "missingFields": ["degreesOfFreedom", "githubUrl", "demoUrl"],
+        "message": "TODO: Specify degrees of freedom ([X] DOF) and add repo/demo URLs."
+      },
+      {
+        "section": "projects",
+        "itemId": "smart-light-system-iot",
+        "itemTitle": "Smart Light System (IoT 4.0)",
+        "missingFields": ["cloudPlatform", "microcontroller", "sensors", "energySavingsPct", "githubUrl"],
+        "message": "TODO: Specify cloud platform (Firebase / ThingSpeak / AWS IoT), microcontroller (ESP32 / NodeMCU), sensor type (PIR / ultrasonic), estimated energy savings ([X%]), and repo URL."
+      },
+      {
+        "section": "projects",
+        "itemId": "echocardiogram-lv-segmentation",
+        "itemTitle": "Echocardiogram Left Ventricular Segmentation System",
+        "missingFields": ["dataset", "architecture", "evaluationScore", "githubUrl"],
+        "message": "TODO: Specify dataset (e.g., EchoNet-Dynamic), model architecture (U-Net / 3D CNN), Dice score / EF MAE ([X]), and repo URL."
+      },
+      {
+        "section": "projects",
+        "itemId": "ckd-prediction-system",
+        "itemTitle": "Chronic Kidney Disease Prediction System",
+        "missingFields": ["accuracyAndRecall", "mlAlgorithms", "webFramework", "githubUrl", "liveUrl"],
+        "message": "TODO: Add accuracy ([X%]), recall/F1, compared & selected ML models (Random Forest / XGBoost / Logistic Regression), deployment framework (Flask / FastAPI / Streamlit), and repo/live URLs."
+      }
+    ]
+  },
+  "site": {
+    "title": "Sanjai S — Backend & Agentic AI Engineer",
+    "shortTitle": "Sanjai S",
+    "tagline": "",
+    "house": "Slytherin",
+    "resumePdfPath": "Sanjai S.pdf",
+    "siteBackdrop": {
+      "webp": "assets/images/hp2.webp",
+      "jpg": "assets/images/hp2.jpg",
+      "alt": "Lantern Crossing on the Black Lake"
+    },
+    "portrait": {
+      "webp": "assets/images/hero-image.webp",
+      "jpg": "assets/images/hero-image.jpg",
+      "alt": "Portrait of Sanjai S, Backend and Agentic AI Engineer"
+    },
+    "icons": {
+      "favicon": "assets/icons/favicon.svg",
+      "houseCrest": "assets/icons/slytherin-serpent-emblem.svg",
+      "waxSeal": "assets/icons/wax-seal.svg",
+      "broomstick": "assets/icons/broomstick.svg",
+      "owl": "assets/icons/owl-silhouette.svg"
+    },
+    "loader": {
+      "platform": "9¾",
+      "title": "Platform 9¾",
+      "subtitle": "Departing for the Engineering Grimoire of Sanjai S...",
+      "skipLabel": "Skip Entrance"
+    },
+    "nav": [
+      { "id": "great-hall", "label": "Great Hall", "href": "#great-hall" },
+      { "id": "sorting-hat", "label": "Sorting Hat", "href": "#sorting-hat" },
+      { "id": "potions", "label": "Potions", "href": "#potions" },
+      { "id": "marauders-map", "label": "Marauder's Map", "href": "#marauders-map" },
+      { "id": "room-of-requirement", "label": "Projects", "href": "#room-of-requirement" },
+      { "id": "upahaar", "label": "Upahaar", "href": "#upahaar" },
+      { "id": "hall-of-diplomas", "label": "Diplomas", "href": "#hall-of-diplomas" },
+      { "id": "daily-prophet", "label": "Daily Prophet", "href": "#daily-prophet" },
+      { "id": "owl-post", "label": "Owl Post", "href": "#owl-post" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Hogwarts School of Backend & Agentic Systems",
+    "name": "Sanjai S",
+    "role": "Software Engineer | Backend & Agentic AI",
+    "currentPosition": "Founding Engineer @ GENEWORKS AI",
+    "primaryCta": { "label": "Explore the Room of Projects", "href": "#room-of-requirement" },
+    "secondaryCta": { "label": "Download Resume Scroll", "href": "Sanjai S.pdf" }
+  },
+  "sortingHat": {
+    "house": "Slytherin",
+    "crestSvg": "assets/icons/slytherin-serpent-emblem.svg",
+    "hatQuote": "Hmm... sharp tactical foresight from seven district chess crowns, resourcefulness under on-call fire, and the quiet ambition to turn 45-minute chaos into 10-minute clarity. Better be... SLYTHERIN!",
+    "bio": [
+      "A payment settles in seconds. A production alert can send you digging through logs for hours. A turn of a dial can start a conversation with AI. I have built production software behind all three.",
+      "Currently Founding Engineer at GENEWORKS AI, I architect Python/FastAPI microservices, tool-calling agents, and pgvector memory for an AI personal assistant running across a physical dial-based device, web, and mobile app.",
+      "Previously, I cut incident diagnosis time ~40% and helped lift SLA compliance from 78% to 93% at Motorq, built idempotent payment webhook handling for 50K+ daily transactions at Zoho Payments, and shipped SIP/VoIP AI voice calling at Vizh AI Solutions."
+    ],
+    "chessStory": "Away from code, I was a seven-time district chess champion in school and represented SASTRA University on the Chess Team (2023–2026). My favorite positions are still the ones where the obvious move deserves a second look.",
+    "traits": [
+      {
+        "title": "High-Impact Ambition",
+        "detail": "$65,000 in documented cost savings and 78% → 93% SLA lift through relentless root-cause rigor."
+      },
+      {
+        "title": "Resourceful Automation",
+        "detail": "11 AI workflows and a Pager MCP triage agent saving ~15 engineer-hours every week."
+      },
+      {
+        "title": "Strategic Foresight",
+        "detail": "7x district chess champion mindset applied to distributed systems, idempotency, and observability."
+      },
+      {
+        "title": "End-to-End Ownership",
+        "detail": "One of 4 founding engineers shipping 8 cross-platform features in 9 weeks across hardware, web, and mobile."
+      }
+    ]
+  },
+  "skills": {
+    "subtitle": "Carefully brewed elixirs of backend architecture, agentic orchestration, cloud infrastructure, and observability.",
+    "categories": [
+      {
+        "id": "backend",
+        "name": "Elixir of Backend & Core Systems",
+        "potionLabel": "Backend & APIs",
+        "color": "emerald",
+        "items": [
+          "Java",
+          "Spring Boot",
+          "Python",
+          "FastAPI",
+          "REST APIs",
+          "Microservices",
+          "Webhooks",
+          "WebSockets",
+          "JUnit",
+          "SQL"
+        ]
+      },
+      {
+        "id": "ai-agents",
+        "name": "Draught of Agentic Intelligence",
+        "potionLabel": "AI & Agents",
+        "color": "gold",
+        "items": [
+          "LLM Agents",
+          "Model Context Protocol (MCP)",
+          "RAG",
+          "Embeddings",
+          "Vector Search (pgvector)",
+          "Prompt Engineering",
+          "OpenAI API",
+          "Gemini API",
+          "Claude Code"
+        ]
+      },
+      {
+        "id": "cloud-ops",
+        "name": "Shield of Cloud & Observability",
+        "potionLabel": "Cloud, DevOps & Monitoring",
+        "color": "sapphire",
+        "items": [
+          "Microsoft Azure",
+          "Azure Kubernetes Service (AKS)",
+          "Kubernetes",
+          "Rancher",
+          "Docker",
+          "GitHub Actions CI/CD",
+          "Grafana",
+          "Prometheus",
+          "Victoria Logs",
+          "PagerDuty"
+        ]
+      },
+      {
+        "id": "data-streaming",
+        "name": "Concoction of Data & Streaming",
+        "potionLabel": "Databases & Messaging",
+        "color": "amethyst",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Snowflake",
+          "Supabase",
+          "OracleDB",
+          "Apache Kafka",
+          "Apache Pulsar",
+          "Azure Event Hubs"
+        ]
+      },
+      {
+        "id": "frontend-robotics",
+        "name": "Essence of Frontend, Languages & Telephony",
+        "potionLabel": "Frontend, C/C++ & VoIP",
+        "color": "ruby",
+        "items": [
+          "C",
+          "C++",
+          "JavaScript",
+          "React.js",
+          "Next.js",
+          "Node.js",
+          "Vue.js",
+          "SIP Trunking",
+          "VoIP",
+          "LiveKit"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": "geneworks-ai",
+      "company": "GENEWORKS AI",
+      "role": "Founding Engineer",
+      "period": "Oct 2026 – Present",
+      "year": "2026",
+      "startYear": 2026,
+      "endYear": 2026,
+      "location": "Texas, United States",
+      "current": true,
+      "summary": "Architecting the backend and LLM orchestration layer for an AI personal assistant running across a physical dial-based device, web, and mobile app.",
+      "highlights": [
+        "Designed the backend for an AI personal assistant across a dial-based device, web, and mobile app supporting 50 beta users via Python/FastAPI microservices behind a shared REST API layer.",
+        "Reached ~800 ms median response time for voice and text queries by building the LLM orchestration layer: tool-calling agents, prompt engineering, and conversation memory using embeddings in pgvector.",
+        "Shipped 8 cross-platform features in 9 weeks as one of 4 engineers by owning API design and device-to-cloud integration end to end."
+      ],
+      "tags": ["Python", "FastAPI", "pgvector", "Tool-Calling Agents", "REST APIs", "Voice AI"]
+    },
+    {
+      "id": "motorq",
+      "company": "Motorq",
+      "role": "Technical Support Engineer Intern",
+      "period": "Jun 2026 – Sep 2026",
+      "year": "2026",
+      "startYear": 2026,
+      "endYear": 2026,
+      "location": "Chennai, Tamil Nadu, India",
+      "current": false,
+      "summary": "Built production AI incident-response agents and automated observability workflows across connected-vehicle microservices.",
+      "highlights": [
+        "Enabled $65,000 in cost savings by tracing a recurring customer incident to its root cause through log and telemetry analysis and writing the RCA report with fixes.",
+        "Helped lift team SLA compliance from 78% to 93% by resolving 50+ production alerts and diagnosing 20+ bugs and regressions across 10+ microservices on on-call rotations using Grafana and Prometheus.",
+        "Cut shift-handoff prep from 45 to 10 minutes by building a Support Hand-off AI agent in Python correlating CI incidents, PagerDuty alerts, deploy history, and Victoria Logs into RCA summaries posted via Google Chat webhook.",
+        "Cut alert diagnosis time ~40% across 200+ PagerDuty alerts by building a triage agent on Pager MCP that pulls incident context and runs first-pass investigation.",
+        "Reduced ticket lookup from 15 minutes to seconds by building a RAG chatbot over 3,000+ Jira, OCSP, and CI tickets using embeddings and vector search.",
+        "Saved ~15 engineer-hours a week by automating 11 AI workflows for alert correlation, root-cause analysis, and incident reporting."
+      ],
+      "tags": ["Python", "Pager MCP", "RAG", "PagerDuty", "Grafana", "Prometheus", "Victoria Logs"]
+    },
+    {
+      "id": "zoho-payments",
+      "company": "Zoho Payments",
+      "role": "Backend Engineer Intern",
+      "period": "Mar 2026 – Jun 2026",
+      "year": "2026",
+      "startYear": 2026,
+      "endYear": 2026,
+      "location": "Kumbakonam, Tamil Nadu, India",
+      "current": false,
+      "summary": "Engineered fault-tolerant Java payment processing services, secrets decoupling, and idempotent webhook pipelines.",
+      "highlights": [
+        "Removed hardcoded credentials from a multi-module Java monolith used by 6 teams by designing a YAML-based secrets management framework separating secrets from code and environments.",
+        "Improved payment status reliability, with ~30% fewer failed or duplicate updates, by implementing idempotent webhook handling with retries for UPI and card transactions.",
+        "Built server-side Java components for the Pay-Processor module handling 50K+ daily transactions, covered by JUnit unit tests."
+      ],
+      "tags": ["Java", "Pay-Processor", "Webhooks", "UPI & Cards", "YAML Secrets Framework", "JUnit"]
+    },
+    {
+      "id": "vizh-ai-solutions",
+      "company": "Vizh AI Solutions",
+      "role": "Software Engineer Intern",
+      "period": "Oct 2024 – Aug 2025",
+      "year": "2024–2025",
+      "startYear": 2024,
+      "endYear": 2025,
+      "location": null,
+      "current": false,
+      "summary": "Built real-time AI voice calling pipelines, 30+ full-stack REST APIs, and an RBAC HR workflow platform.",
+      "highlights": [
+        "Launched AI voice calling handling 20+ concurrent calls at under 800 ms latency by building SIP trunk and VoIP pipelines with LiveKit, FastAPI, WebSockets, and OpenAI/Gemini models.",
+        "Delivered 30+ REST APIs and full-stack features using Java Spring Boot, PostgreSQL, and Supabase on the backend, with React.js and Next.js on the frontend.",
+        "Gave 100+ employees structured task pipelines by building an HR workflow platform with role-based access control."
+      ],
+      "tags": ["Java Spring Boot", "FastAPI", "LiveKit", "SIP/VoIP", "React.js", "Next.js", "PostgreSQL", "Supabase"]
+    }
+  ],
+  "education": [
+    {
+      "id": "sastra-university",
+      "institution": "SASTRA University, Thanjavur, Tamil Nadu",
+      "fullName": "Shanmugha Arts, Science, Technology & Research Academy (SASTRA), Thanjavur",
+      "degree": "B.Tech, Computer Science and Business Systems (Honours)",
+      "minor": "Minor in Robotics and Automation",
+      "period": "2022 – 2026 (Oct 2022 – Jun 2026)",
+      "year": "2022–2026",
+      "startYear": 2022,
+      "endYear": 2026,
+      "grade": "CGPA 8.77 (8.772 / 10.0) — First Class with Distinction",
+      "highlights": [
+        "Represented SASTRA University Chess Team (Jan 2023 – Jun 2026).",
+        "Mentored peers in DSA, quantitative aptitude, and logical reasoning for technical interviews.",
+        "Core Team Member (2023–2025) & Lead (2025–2026) at KS Upahaar social initiative."
+      ]
+    },
+    {
+      "id": "sri-vidya-mandir",
+      "institution": "Sri Vidya Mandir Senior Secondary School (CBSE), Thirukoilur, Tamil Nadu",
+      "fullName": "Sri Vidya Mandir Senior Secondary School (CBSE), Thirukoilur",
+      "degree": "Higher Secondary (HSC) & Secondary (SSLC) — Mathematics and Biology",
+      "minor": null,
+      "period": "Jun 2008 – Apr 2022",
+      "year": "2008–2022",
+      "startYear": 2008,
+      "endYear": 2022,
+      "grade": "HSC (2022): 91.8% • SSLC (2020): 91.4%",
+      "highlights": [
+        "Graduated Class XII (HSC, CBSE) in 2022 with 91.8%.",
+        "Graduated Class X (SSLC, CBSE) in 2020 with 91.4%.",
+        "Won 7 district-level chess championships during school."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "secret-chat",
+      "title": "Secret Chat | Real-Time Anonymous Chat Application",
+      "category": "fullstack",
+      "categoryLabel": "Full-Stack",
+      "spellTag": "Muffliato",
+      "shortDescription": "History-less, no-login WebSocket chat rooms with 6-digit access codes and automatic 5-minute room self-destruction.",
+      "bullets": [
+        "Built a real-time, no-login chat platform where users create or join temporary rooms using a unique 6-digit code supporting unlimited participants, code sharing, and instant messaging over WebSockets.",
+        "Engineered history-less room architecture where messages are relayed in real time and never stored, preventing access to past conversations after leaving.",
+        "Implemented in-memory session management and automated lifecycle handling that terminates each room 5 minutes after the last participant leaves."
+      ],
+      "techStack": ["WebSockets", "In-Memory Session Management"],
+      "metrics": ["6-Digit Room Codes", "5-Min Auto-Termination", "Zero Message Storage"],
+      "links": {},
+      "todos": [
+        "TODO: Confirm exact tech stack used (source placeholder: [Node.js, Express, Socket.IO, React, adjust to your stack])",
+        "TODO: Confirm whether extras such as join rate limiting, anonymous nicknames, or encryption were implemented",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add live demo URL (if hosted)"
+      ]
+    },
+    {
+      "id": "online-proctoring-system",
+      "title": "Online Proctoring System",
+      "category": "aiml",
+      "categoryLabel": "AI / ML",
+      "spellTag": "Homenum Revelio",
+      "shortDescription": "AI-driven exam proctoring using Python and React.js for multi-face detection, gaze tracking, and monitor detection.",
+      "bullets": [
+        "Built an AI-driven proctoring system using Python and React.js that flags malpractice in real time through multi-face detection, eye-movement tracking, and physical monitor detection.",
+        "Designed a gaze-tracking module that detects sustained off-screen attention and logs timestamped violations for examiner review.",
+        "Developed a React.js administrator dashboard for live alerts and session reports backed by an architecture supporting concurrent exam sessions."
+      ],
+      "techStack": ["Python", "React.js", "Computer Vision"],
+      "metrics": ["Real-Time Violation Alerts", "Multi-Face & Gaze Tracking", "Concurrent Exam Sessions"],
+      "links": {},
+      "todos": [
+        "TODO: Specify computer vision libraries/models used (source placeholder: [OpenCV / MediaPipe / YOLO / dlib])",
+        "TODO: Add measured per-frame processing latency (source placeholder: [X] ms latency per frame)",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add live demo URL (if hosted)"
+      ]
+    },
+    {
+      "id": "hr-flow-manager",
+      "title": "HR Flow Manager",
+      "category": "fullstack",
+      "categoryLabel": "Full-Stack",
+      "spellTag": "Ordinare",
+      "shortDescription": "LinkedIn-style HR workflow platform serving 100+ employees with RBAC and structured task pipelines.",
+      "bullets": [
+        "Built a LinkedIn-style HR management platform serving 100+ employees for assigning, tracking, and managing job roles and employee workflows.",
+        "Implemented role-based access control (RBAC) so HR admins, managers, and employees each see only the features they are permitted to use.",
+        "Designed structured task pipelines with status tracking (assigned, in progress, completed) across a React.js / Next.js frontend and Java Spring Boot REST APIs backed by PostgreSQL and Supabase."
+      ],
+      "techStack": ["Java", "Spring Boot", "React.js", "Next.js", "PostgreSQL", "Supabase", "REST APIs", "RBAC"],
+      "metrics": ["100+ Employees Supported", "Role-Based Access Control", "Structured Task Pipelines"],
+      "links": {},
+      "todos": [
+        "TODO: Confirm authentication mechanism used (source placeholder: [JWT] vs Supabase Auth)",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add live demo URL (if hosted)"
+      ]
+    },
+    {
+      "id": "vizh-ai-bot",
+      "title": "Vizh AI Bot",
+      "category": "aiml",
+      "categoryLabel": "AI / ML",
+      "spellTag": "Sonorus AI",
+      "shortDescription": "Udemy-style AI chatbot learning platform with persistent chat context and OpenAI/Gemini FastAPI orchestration.",
+      "bullets": [
+        "Designed a Udemy-style UI/UX for an AI chatbot platform, structuring interactions as course-style learning flows with progress indicators and organized content navigation.",
+        "Built responsive, reusable React.js / Next.js frontend components optimized for long-session usage, including persistent chat context and smooth scrolling.",
+        "Integrated real-time LLM responses powered by FastAPI, WebSockets, and OpenAI / Gemini models from the Vizh AI Solutions stack."
+      ],
+      "techStack": ["React.js", "Next.js", "Python", "FastAPI", "WebSockets", "OpenAI API", "Gemini API"],
+      "metrics": ["Course-Style Learning Flows", "Persistent Chat Context", "Progress-Tracked Navigation"],
+      "links": {},
+      "todos": [
+        "TODO: Confirm CSS styling framework used (source placeholder: [React / Tailwind])",
+        "TODO: Add verified usage or engagement metrics if available",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add live demo URL (if hosted)"
+      ]
+    },
+    {
+      "id": "voice-controlled-robotic-arm",
+      "title": "Voice-Controlled Robotic Arm with Secure Access",
+      "category": "robotics",
+      "categoryLabel": "Robotics & IoT",
+      "spellTag": "Wingardium Leviosa",
+      "shortDescription": "Voice-driven robotic arm protected by Google Gemini user authentication and safe command validation.",
+      "bullets": [
+        "Developed a voice-controlled robotic arm that maps spoken commands to precise motor movements in a working end-to-end hardware prototype.",
+        "Integrated Google Gemini-based authentication so only verified users can issue commands, preventing unauthorized physical operation.",
+        "Implemented speech-to-command processing with validation logic to reject ambiguous or unsafe instructions before actuation."
+      ],
+      "techStack": ["Google Gemini API", "Speech-to-Command", "Robotics", "Access Control"],
+      "metrics": ["Gemini-Verified Access Control", "Unsafe Command Rejection", "End-to-End Prototype"],
+      "links": {},
+      "todos": [
+        "TODO: Specify controller board used (source placeholder: [Arduino / Raspberry Pi])",
+        "TODO: Specify Speech Recognition library/API used (source placeholder: [Speech Recognition API])",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add hardware demo video or documentation URL"
+      ]
+    },
+    {
+      "id": "responsive-landing-page",
+      "title": "Responsive Landing Page",
+      "category": "fullstack",
+      "categoryLabel": "Full-Stack",
+      "spellTag": "Protego",
+      "shortDescription": "Mobile-first Vue.js landing page engineered with lazy loading, image compression, and accessible contrast.",
+      "bullets": [
+        "Built a fully responsive landing page in Vue.js across mobile, tablet, and desktop viewports with cross-browser testing.",
+        "Applied frontend performance optimizations including lazy loading, image compression, and modular component reuse.",
+        "Followed modern UI/UX standards with consistent typography, spacing, mobile-first CSS, and accessible color contrast."
+      ],
+      "techStack": ["Vue.js", "Mobile-First CSS", "Lazy Loading"],
+      "metrics": ["Mobile, Tablet & Desktop", "Accessible Color Contrast", "Cross-Browser Tested"],
+      "links": {},
+      "todos": [
+        "TODO: Add measured Lighthouse performance score (source placeholder: [Lighthouse score: X])",
+        "TODO: Specify CSS approach used (source placeholder: [Flexbox / Grid / Tailwind])",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add live URL"
+      ]
+    },
+    {
+      "id": "industrial-manipulator",
+      "title": "Industrial Manipulator Development",
+      "category": "robotics",
+      "categoryLabel": "Robotics & IoT",
+      "spellTag": "Locomotor",
+      "shortDescription": "Arduino-powered industrial robotic manipulator validated through MATLAB forward and inverse kinematics.",
+      "bullets": [
+        "Designed and built an industrial robotic manipulator using Arduino and motors, integrating hardware, control logic, and simulation.",
+        "Modeled and simulated forward and inverse kinematics in MATLAB to evaluate motion accuracy prior to physical assembly.",
+        "Tuned motor control and joint movement trajectories from simulation feedback to improve positioning accuracy and smoothness."
+      ],
+      "techStack": ["Arduino", "MATLAB", "Forward & Inverse Kinematics", "Motor Control"],
+      "metrics": ["MATLAB Kinematic Simulation", "Physical Hardware Validated", "Tuned Joint Accuracy"],
+      "links": {},
+      "todos": [
+        "TODO: Specify degrees of freedom (source placeholder: [X degrees of freedom])",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add simulation/hardware demo URL"
+      ]
+    },
+    {
+      "id": "smart-light-system-iot",
+      "title": "Smart Light System (IoT 4.0)",
+      "category": "robotics",
+      "categoryLabel": "Robotics & IoT",
+      "spellTag": "Lumos Maxima",
+      "shortDescription": "Sensor-automated IoT lighting system streaming power telemetry over MQTT/HTTP for energy-waste reduction.",
+      "bullets": [
+        "Engineered an IoT 4.0 smart lighting system that automates light control using sensor-based object detection.",
+        "Logged usage duration, power consumption, and timestamps to the cloud over MQTT/HTTP for telemetry analysis.",
+        "Analyzed collected telemetry to identify occupancy and usage patterns and reduce unnecessary energy waste."
+      ],
+      "techStack": ["IoT 4.0", "MQTT", "HTTP", "Cloud Telemetry"],
+      "metrics": ["Automated Occupancy Control", "Power & Usage Telemetry", "Energy-Waste Analysis"],
+      "links": {},
+      "todos": [
+        "TODO: Specify cloud backend used (source placeholder: [Firebase / ThingSpeak / AWS IoT])",
+        "TODO: Specify microcontroller and sensor hardware (source placeholders: [ESP32 / NodeMCU], [PIR / ultrasonic])",
+        "TODO: Add estimated energy savings percentage (source placeholder: [X%] estimated savings)",
+        "TODO: Add GitHub repository URL"
+      ]
+    },
+    {
+      "id": "echocardiogram-lv-segmentation",
+      "title": "Echocardiogram Left Ventricular Segmentation System",
+      "category": "aiml",
+      "categoryLabel": "AI / ML",
+      "spellTag": "Episkey",
+      "shortDescription": "Deep learning cardiac video segmentation pipeline predicting ejection fraction against clinical ground truth.",
+      "bullets": [
+        "Built a deep learning pipeline to segment the left ventricle from echocardiogram videos and predict cardiac ejection fraction (EF).",
+        "Developed a medical video preprocessing pipeline covering frame extraction, normalization, and data augmentation.",
+        "Validated ejection fraction predictions against ground-truth clinical annotations to maintain clinical relevance."
+      ],
+      "techStack": ["Python", "Deep Learning", "Medical Video Processing", "Computer Vision"],
+      "metrics": ["Left Ventricle Segmentation", "Ejection Fraction Prediction", "Clinical Ground-Truth Validation"],
+      "links": {},
+      "todos": [
+        "TODO: Specify echocardiogram dataset used (source placeholder: [EchoNet-Dynamic / dataset name])",
+        "TODO: Specify segmentation model architecture (source placeholder: [U-Net / 3D CNN])",
+        "TODO: Add measured Dice score / EF MAE (source placeholders: [Dice score / MAE for EF], reaching [X])",
+        "TODO: Add GitHub repository URL"
+      ]
+    },
+    {
+      "id": "ckd-prediction-system",
+      "title": "Chronic Kidney Disease Prediction System",
+      "category": "aiml",
+      "categoryLabel": "AI / ML",
+      "spellTag": "Finite Incantatem",
+      "shortDescription": "Recall-prioritized clinical ML screening system for early CKD detection deployed as an interactive web app.",
+      "bullets": [
+        "Developed a machine learning model for early Chronic Kidney Disease (CKD) detection from structured clinical data.",
+        "Performed data cleaning, missing-value imputation, feature selection, and multi-model comparison while prioritizing recall to minimize missed diagnoses.",
+        "Deployed the trained model as an interactive web application where clinicians or users enter patient parameters for instant predictions."
+      ],
+      "techStack": ["Python", "Machine Learning", "Clinical Data Preprocessing", "Web Deployment"],
+      "metrics": ["Recall-Prioritized Screening", "Multi-Model Comparison", "Instant Web Predictions"],
+      "links": {},
+      "todos": [
+        "TODO: Add achieved accuracy, recall, and F1 score (source placeholders: [X%] accuracy, [recall/F1])",
+        "TODO: Specify compared & chosen ML models (source placeholder: [Random Forest / XGBoost / Logistic Regression])",
+        "TODO: Specify web deployment framework (source placeholder: [Flask / FastAPI / Streamlit])",
+        "TODO: Add GitHub repository URL",
+        "TODO: Add live web app URL (if hosted)"
+      ]
+    }
+  ],
+  "upahaar": {
+    "title": "Upahaar: The Gift of the Hallows",
+    "organization": "KS Upahaar",
+    "totalTenure": "3 years 6 months",
+    "period": "Jan 2023 – Jun 2026",
+    "location": "Thanjavur, Tamil Nadu, India",
+    "photo": {
+      "webp": "assets/images/upahaar-image.webp",
+      "jpg": "assets/images/upahaar-image.jpg",
+      "alt": "Sanjai S with the KS Upahaar student volunteer team"
+    },
+    "mission": "I served as a student lead at KS Upahaar, a student-run community service club at SASTRA University. I supported the club’s outreach and fundraising efforts for children’s homes, old-age homes, government schools, and special care facilities.",
+    "roles": [
+      {
+        "title": "Lead",
+        "period": "Mar 2025 – Jun 2026 (1 year 4 months)",
+        "description": "The club organizes visits to these communities and provides essentials such as books, clothes, and utensils. It also raises funds through initiatives like Fun’d Pandrom during Kuruksastra, SASTRA’s annual cultural festival."
+      },
+      {
+        "title": "Core Team Member",
+        "period": "Jan 2023 – Mar 2025 (2 years 3 months)",
+        "description": "Planned and ran campus fundraising events and games activities whose proceeds directly funded orphanages, old age homes, and schools for differently abled children."
+      }
+    ]
+  },
+  "certificates": {
+    "visual": [
+      {
+        "id": "human-computer-interactions",
+        "title": "Human Computer Interaction (In English)",
+        "issuer": "NPTEL",
+        "date": "Jan–Apr 2026 (12-week course)",
+        "score": "95% (25/25 + 70/75)",
+        "credentialId": "NPTEL26CS70S168200014",
+        "credits": "4 credits recommended",
+        "category": "nptel",
+        "image": "assets/certificates/human-computer-interactions.png",
+        "webp": "assets/certificates/human-computer-interactions.webp"
+      },
+      {
+        "id": "programming-in-java",
+        "title": "Programming In Java",
+        "issuer": "NPTEL",
+        "date": "Jul–Oct 2025 (12-week course)",
+        "score": "94% (19.16/25 + 75/75)",
+        "credentialId": "NPTEL25CS110S472200218",
+        "credits": "3 or 4 credits recommended",
+        "category": "nptel",
+        "image": "assets/certificates/programming-in-java.png",
+        "webp": "assets/certificates/programming-in-java.webp"
+      },
+      {
+        "id": "practical-cyber-security",
+        "title": "Practical Cyber Security for Cyber Security Practitioners",
+        "issuer": "NPTEL",
+        "date": "Jul–Oct 2024 (12-week course)",
+        "score": "93% (23.75/25 + 69/75)",
+        "credentialId": "NPTEL24CS85S464000133",
+        "credits": "3 or 4 credits recommended",
+        "category": "nptel",
+        "image": "assets/certificates/practical-cyber-security-for-cyber-security-practitioners.png",
+        "webp": "assets/certificates/practical-cyber-security-for-cyber-security-practitioners.webp"
+      },
+      {
+        "id": "the-joy-of-computing-using-python",
+        "title": "The Joy of Computing using Python",
+        "issuer": "NPTEL",
+        "date": "Jan–Apr 2025 (12-week course)",
+        "score": "91% (24.72/25 + 66/75)",
+        "credentialId": "NPTEL25CS69S1060100162",
+        "credits": "3 or 4 credits recommended",
+        "category": "nptel",
+        "image": "assets/certificates/the-joy-of-computing-using-python.png",
+        "webp": "assets/certificates/the-joy-of-computing-using-python.webp"
+      },
+      {
+        "id": "advanced-robotics",
+        "title": "Advanced Robotics",
+        "issuer": "NPTEL",
+        "date": "Jan–Apr 2026 (12-week course)",
+        "score": "77% (23.44/25 + 53.12/75)",
+        "credentialId": "NPTEL26ME34S568200005",
+        "credits": "4 credits recommended",
+        "category": "nptel",
+        "image": "assets/certificates/advanced-robotics.png",
+        "webp": "assets/certificates/advanced-robotics.webp"
+      },
+      {
+        "id": "completion-lahtp-advanced",
+        "title": "LAHTP Advance",
+        "issuer": "Selfmade Ninja Academy",
+        "date": "2025-12-03",
+        "score": null,
+        "credentialId": "5p7n4hcqgf",
+        "credits": null,
+        "category": "security",
+        "image": "assets/certificates/completion-lahtp-advanced.png",
+        "webp": "assets/certificates/completion-lahtp-advanced.webp"
+      },
+      {
+        "id": "completion-advanced-web-hacking",
+        "title": "Advanced Web Hacking",
+        "issuer": "Selfmade Ninja Academy",
+        "date": "2025-06-07",
+        "score": null,
+        "credentialId": "9gl3bbdvfs",
+        "credits": null,
+        "category": "security",
+        "image": "assets/certificates/completion-advanced-web-hacking.png",
+        "webp": "assets/certificates/completion-advanced-web-hacking.webp"
+      },
+      {
+        "id": "completion-lahtp-legacy",
+        "title": "LAHTP - LEGACY",
+        "issuer": "Selfmade Ninja Academy",
+        "date": "2025-06-07",
+        "score": null,
+        "credentialId": "9gfcdaf25f",
+        "credits": null,
+        "category": "security",
+        "image": "assets/certificates/completion-lahtp-legacy.png",
+        "webp": "assets/certificates/completion-lahtp-legacy.webp"
+      },
+      {
+        "id": "dsa-udemy",
+        "title": "Mastering Data Structures & Algorithms using C and C++",
+        "issuer": "Udemy (Instructor: Abdul Bari)",
+        "date": "Jul 12, 2025",
+        "score": "76 total hours",
+        "credentialId": "UC-8e96d226-8bcd-4166-8395-1e3549529ff8",
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/dsa.png",
+        "webp": "assets/certificates/dsa.webp"
+      },
+      {
+        "id": "c-programming-udemy",
+        "title": "C Programming for College Students",
+        "issuer": "Udemy (Instructor: Gomathinayagam A)",
+        "date": "Jul 3, 2025",
+        "score": "10.5 total hours",
+        "credentialId": "UC-60f816af-5838-4830-bd1b-ab8ba1645f14",
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/c-programming.png",
+        "webp": "assets/certificates/c-programming.webp"
+      }
+    ],
+    "other": [
+      "Complete Agentic AI Bootcamp With LangGraph and Langchain",
+      "Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP",
+      "Complete MLOps Bootcamp With 10+ End To End ML Projects",
+      "Complete Generative AI Course With Langchain and Huggingface",
+      "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
+      "DCA - Diploma in Computer Application (NCC Computer Education, Accredited by Govt. of India)",
+      "Hindi Praveen (Uttarardh) (Central Hindi Directorate, Govt. of India)"
+    ]
+  },
+  "achievements": {
+    "edition": "Special Engineering Edition · Slytherin Dispatch",
+    "photo": {
+      "webp": "assets/images/daily-prophet-image.webp",
+      "jpg": "assets/images/daily-prophet-image.jpg",
+      "alt": "Sanjai S speaking at a university event",
+      "caption": "Sanjai S — Backend & Agentic AI Engineer"
+    },
+    "leadStory": {
+      "headline": "When the Pager Rang, He Looked for the Pattern",
+      "subheadline": "At Motorq, tracing a recurring customer incident to its root cause saved $65,000.",
+      "body": "Sanjai S followed the trail through logs and telemetry to find what kept bringing the same incident back. He also built 11 AI workflows for on-call work, including tools that helped engineers triage alerts, search roughly 3,000 past support tickets, and hand off unresolved incidents at shift change. The workflows saved an estimated 15 engineer-hours a week. Across his time on call, he resolved 50+ production alerts and fixed 20+ bugs. SLA compliance rose from 78% to 93%."
+    },
+    "dispatches": [
+      {
+        "title": "One Payment. One Update.",
+        "detail": "At Zoho Payments, Sanjai built Java components for a payment processor handling 50,000+ UPI and card transactions a day. His webhook improvements reduced failed or duplicate updates by about 30%. He also helped remove hardcoded secrets from a codebase shared by six teams."
+      },
+      {
+        "title": "A Robotic Arm That Takes Voice Commands",
+        "detail": "At SASTRA, Sanjai built a voice-controlled robotic arm and worked on an Arduino-powered manipulator. The software had to do more than produce the right output on a screen. It had to make the hardware move."
+      },
+      {
+        "title": "A Different Kind of Lead",
+        "detail": "As a student lead at KS Upahaar, Sanjai supported community outreach and fundraising. The student-run club visits children’s homes, old-age homes, government schools, bringing essentials such as books and clothing."
+      },
+      {
+        "title": "Seven District Titles, Then the University Team",
+        "detail": "Sanjai won seven district chess championships in school and went on to represent SASTRA University at inter-university tournaments."
+      },
+      {
+        "title": "From the Campus Desk",
+        "detail": "620+ coding problems solved across LeetCode and GeeksforGeeks. Sanjai also helped peers prepare for technical interviews through DSA, aptitude, and reasoning practice.\n\nNPTEL results: 95% in Human Computer Interaction · 94% in Programming in Java (75/75 on the exam) · 93% in Practical Cyber Security · 91% in The Joy of Computing Using Python."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Owl Post",
+    "subtitle": "Dispatch an owl for backend engineering, agentic AI roles, or technical collaborations.",
+    "email": "sanjaisk83@gmail.com",
+    "mailto": "mailto:sanjaisk83@gmail.com",
+    "formsubmitEndpoint": "https://formsubmit.co/ajax/sanjaisk83@gmail.com",
+    "phoneNote": "Phone number omitted from public JSON for privacy; included in downloadable Sanjai S.pdf.",
+    "socials": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "handle": "linkedin.com/in/thesanjai",
+        "url": "https://linkedin.com/in/thesanjai"
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "handle": "github.com/thesanjai",
+        "url": "https://github.com/thesanjai"
+      },
+      {
+        "id": "leetcode",
+        "label": "LeetCode",
+        "handle": "leetcode.com/u/thesanjai",
+        "url": "https://leetcode.com/u/thesanjai"
+      },
+      {
+        "id": "geeksforgeeks",
+        "label": "GeeksforGeeks",
+        "handle": "geeksforgeeks.org/user/sanjai909",
+        "url": "https://geeksforgeeks.org/user/sanjai909/"
+      }
+    ]
+  }
+}

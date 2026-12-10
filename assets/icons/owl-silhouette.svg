@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64" role="img" aria-label="Owl Silhouette in Flight">
+  <g fill="currentColor">
+    <!-- Left outstretched wing -->
+    <path d="M44 33 C36 22 22 14 6 12 C10 19 16 24 22 27 C15 26 10 26 6 28 C14 32 22 34 30 35 C22 36 16 38 12 41 C22 41 34 39 43 37 Z"/>
+    <!-- Right outstretched wing -->
+    <path d="M52 33 C60 22 74 14 90 12 C86 19 80 24 74 27 C81 26 86 26 90 28 C82 32 74 34 66 35 C74 36 80 38 84 41 C74 41 62 39 53 37 Z"/>
+    <!-- Owl body & tail feathers -->
+    <path d="M48 24 C52.5 24 55 28 55 34 C55 41 52.5 47 51 54 L48 51 L45 54 C43.5 47 41 41 41 34 C41 28 43.5 24 48 24 Z"/>
+    <!-- Head & subtle ear tufts -->
+    <path d="M43 24 L41 19 L45 21.5 C46.8 20.8 49.2 20.8 51 21.5 L55 19 L53 24 C54 25.5 54 28 52 29.5 L44 29.5 C42 28 42 25.5 43 24 Z"/>
+    <!-- Subtle eyes & sealed parchment letter carried in talons -->
+    <circle cx="45.6" cy="25.2" r="1" fill="#070b14"/>
+    <circle cx="50.4" cy="25.2" r="1" fill="#070b14"/>
+    <rect x="42" y="45" width="12" height="7.5" rx="1" fill="currentColor" opacity="0.9"/>
+    <path d="M42.5 45.5 L48 49.2 L53.5 45.5" fill="none" stroke="#070b14" stroke-width="1"/>
+  </g>
+</svg>

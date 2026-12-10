@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nox">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjai S — Software Engineer | Backend &amp; Agentic AI</title>
+  <meta name="description" content="Portfolio of Sanjai S — Software Engineer specializing in Backend Systems &amp; Agentic AI. Founding Engineer at GENEWORKS AI, former Motorq, Zoho Payments, and Vizh AI Solutions.">
+  <meta name="author" content="Sanjai S">
+  <meta name="theme-color" content="#070b14">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sanjai S — Software Engineer | Backend &amp; Agentic AI">
+  <meta property="og:description" content="Backend &amp; Agentic AI Engineer shipping production LLM agents, MCP triage workflows, and high-reliability payment services.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-image.jpg">
+  <meta property="og:image:alt" content="Portrait of Sanjai S, Software Engineer specializing in Backend and Agentic AI">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sanjai S — Software Engineer | Backend &amp; Agentic AI">
+  <meta name="twitter:description" content="Backend &amp; Agentic AI Engineer — Founding Engineer at GENEWORKS AI, formerly Motorq &amp; Zoho Payments.">
+  <meta name="twitter:image" content="assets/images/hero-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Theme & Reduced-Motion Guard: apply saved theme and intro-seen (reduced-motion only) before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sanjai-theme');
+        if (saved === 'lumos' || saved === 'nox') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          document.documentElement.classList.add('intro-seen');
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sanjai S",
+      "jobTitle": "Software Engineer | Backend & Agentic AI",
+      "description": "Backend and AI engineer shipping production LLM agents, MCP triage workflows, and payment services.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "GENEWORKS AI"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "SASTRA University"
+        },
+        {
+          "@type": "School",
+          "name": "Sri Vidya Mandir Senior Secondary School (CBSE), Thirukoilur"
+        }
+      ],
+      "email": "mailto:sanjaisk83@gmail.com",
+      "image": "assets/images/hero-image.jpg",
+      "sameAs": [
+        "https://linkedin.com/in/thesanjai",
+        "https://github.com/thesanjai",
+        "https://leetcode.com/u/thesanjai",
+        "https://geeksforgeeks.org/user/sanjai909/"
+      ],
+      "knowsAbout": [
+        "Backend Engineering",
+        "Agentic AI",
+        "Python",
+        "FastAPI",
+        "Java",
+        "Spring Boot",
+        "Model Context Protocol (MCP)",
+        "Retrieval-Augmented Generation (RAG)",
+        "pgvector",
+        "Kubernetes"
+      ]
+    }
+  </script>
+
+  <!-- Deferred Scripts & Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#great-hall">Skip to Great Hall</a>
+
+  <!-- Fixed 3D Magical Atmosphere, Ghost Wizard, Knotted Theme Rope, Audio Unlock & Scroll Serpent -->
+  <canvas id="three-atmosphere" class="three-atmosphere-canvas" aria-hidden="true"></canvas>
+  <canvas id="wizard-ghost-canvas" class="wizard-ghost-canvas" aria-hidden="true"></canvas>
+  <div id="theme-rope-stage" class="theme-rope-stage" role="button" tabindex="0" aria-label="Pull rope to switch Lumos light or Nox dark theme" title="Pull rope to switch light / dark theme">
+    <canvas id="theme-rope-canvas" aria-hidden="true"></canvas>
+  </div>
+  <button id="audio-unlock-pill" class="audio-unlock-pill" type="button" hidden>Click anywhere for sound</button>
+  <div id="snake-scroll-bar" class="snake-scroll-progress" aria-hidden="true">
+    <div class="snake-scroll-fill"><span class="snake-scroll-head"></span></div>
+  </div>
+
+  <!-- Custom Wand Cursor & Owl Flyby Layers -->
+  <div id="wand-cursor" class="wand-cursor" aria-hidden="true"></div>
+  <div id="owl-flyby-layer" class="owl-flyby-layer" aria-hidden="true">
+    <img id="owl-flyby" class="owl-flyby" src="assets/icons/owl-silhouette.svg" alt="" width="96" height="64">
+  </div>
+
+  <!-- Platform 9¾ 3D Hogwarts Express Loader -->
+  <div id="loader-934" class="loader-934" role="dialog" aria-modal="true" aria-label="Platform 9 and 3/4 entry" aria-labelledby="loader-title">
+    <canvas id="loader-canvas" class="loader-canvas" aria-hidden="true"></canvas>
+    <div class="loader-vignette" aria-hidden="true"></div>
+    <div class="loader-hud">
+      <div class="loader-hud-top">
+        <div class="loader-sign-934" aria-hidden="true">9¾</div>
+        <p id="loader-title" class="loader-title">Hogwarts Express</p>
+        <p class="loader-status">Platform 9¾ • Departing for the Engineering Grimoire of Sanjai S...</p>
+      </div>
+      <div class="loader-hud-bottom">
+        <div id="loader-progress-wrap" class="loader-progress-wrap" role="progressbar" aria-label="Loading 3D entrance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loader-progress-bar" class="loader-progress-bar"></div>
+        </div>
+        <p id="loader-progress-text" class="loader-progress-text">Preparing Platform 9¾… 0%</p>
+        <div class="loader-controls">
+          <button id="loader-sound-toggle" class="loader-sound-toggle" type="button" aria-pressed="false" aria-label="Toggle Hogwarts Express ambient sound">
+            <i aria-hidden="true" style="font-style: normal;">♪</i>
+            <span>Sound: Off</span>
+          </button>
+          <button id="loader-skip" class="loader-skip" type="button">Skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Ticket Navbar -->
+  <header id="navbar" class="navbar">
+    <div class="container">
+      <nav class="nav-ticket" aria-label="Primary navigation">
+        <a href="#great-hall" class="nav-brand">
+          <span class="nav-crest" aria-hidden="true">
+            <img src="assets/icons/favicon.svg" alt="" width="24" height="24">
+            <svg id="snake-nav-coil" class="snake-nav-coil" viewBox="0 0 44 44" aria-hidden="true"></svg>
+          </span>
+          <span>Sanjai S</span>
+        </a>
+
+        <ul id="nav-links" class="nav-links">
+          <li><a class="nav-link is-active" href="#great-hall">Great Hall</a></li>
+          <li><a class="nav-link" href="#sorting-hat">Sorting Hat</a></li>
+          <li><a class="nav-link" href="#potions">Potions</a></li>
+          <li><a class="nav-link" href="#marauders-map">Marauder's Map</a></li>
+          <li><a class="nav-link" href="#room-of-requirement">Projects</a></li>
+          <li><a class="nav-link" href="#upahaar">Upahaar</a></li>
+          <li><a class="nav-link" href="#hall-of-diplomas">Diplomas</a></li>
+          <li><a class="nav-link" href="#daily-prophet">Daily Prophet</a></li>
+          <li><a class="nav-link" href="#owl-post">Owl Post</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="lumos-toggle" class="lumos-toggle" type="button" aria-pressed="false" aria-label="Toggle Lumos light mode and Nox dark mode">
+            <i aria-hidden="true" style="font-style: normal;">✦</i>
+            <span>Lumos</span>
+          </button>
+          <button id="audio-toggle" class="audio-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient audio">
+            <i aria-hidden="true" style="font-style: normal;">♪</i>
+            <span>Sound</span>
+          </button>
+          <button id="scroll-menu-btn" class="scroll-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Parchment Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button id="drawer-close" class="drawer-close" type="button" aria-label="Close navigation menu">✕</button>
+    <nav aria-label="Mobile sections">
+      <ul id="drawer-links" class="drawer-links">
+        <li><a class="nav-link" href="#great-hall">Great Hall</a></li>
+        <li><a class="nav-link" href="#sorting-hat">Sorting Hat</a></li>
+        <li><a class="nav-link" href="#potions">Potions</a></li>
+        <li><a class="nav-link" href="#marauders-map">Marauder's Map</a></li>
+        <li><a class="nav-link" href="#room-of-requirement">Projects</a></li>
+        <li><a class="nav-link" href="#upahaar">Upahaar</a></li>
+        <li><a class="nav-link" href="#hall-of-diplomas">Diplomas</a></li>
+        <li><a class="nav-link" href="#daily-prophet">Daily Prophet</a></li>
+        <li><a class="nav-link" href="#owl-post">Owl Post</a></li>
+      </ul>
+    </nav>
+    <div class="nav-social-links" aria-label="Social profiles">
+      <a class="nav-social-link" href="https://linkedin.com/in/thesanjai" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 0 0 4.98 2.49 2.49 0 0 0 0-4.98ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.65 8.65 22 11.3 22 14.7V21h-4v-5.55c0-1.32-.03-3.02-1.84-3.02-1.85 0-2.13 1.44-2.13 2.92V21h-4V9Z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="nav-social-link" href="https://github.com/thesanjai" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.46-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 1. Hero: The Great Hall -->
+    <section id="great-hall" class="hero" aria-labelledby="hero-name">
+      <div id="candles-layer" class="candles-layer" aria-hidden="true"></div>
+      <div id="hero-snake-edge" class="hero-snake-border" aria-hidden="true">
+        <canvas id="hero-snake-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="hero-eyebrow">Hogwarts School of Backend &amp; Agentic Systems</p>
+            <h1 id="hero-name" class="hero-title">Sanjai S</h1>
+            <p id="hero-role" class="hero-tagline">Software Engineer | Backend &amp; Agentic AI • Founding Engineer @ GENEWORKS AI</p>
+            <div class="hero-social-row" aria-label="Social profiles">
+              <a class="hero-social-btn" href="https://linkedin.com/in/thesanjai" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 0 0 4.98 2.49 2.49 0 0 0 0-4.98ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.65 8.65 22 11.3 22 14.7V21h-4v-5.55c0-1.32-.03-3.02-1.84-3.02-1.85 0-2.13 1.44-2.13 2.92V21h-4V9Z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="hero-social-btn" href="https://github.com/thesanjai" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.46-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <div class="hero-cta">
+              <a href="#owl-post" class="btn-spell">Open the Letter</a>
+              <a href="Sanjai%20S.pdf" download class="btn-wax">Summon Resume</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div id="portrait-frame" class="portrait-frame">
+              <svg class="mirror-serpents-svg" viewBox="0 0 360 440" aria-hidden="true"></svg>
+              <figure id="portrait-card" class="portrait-card">
+                <picture>
+                  <source srcset="assets/images/hero-image.webp" type="image/webp">
+                  <img class="portrait-img" src="assets/images/hero-image.jpg" alt="Portrait of Sanjai S, Software Engineer specializing in Backend and Agentic AI" width="750" height="1000" fetchpriority="high" decoding="async">
+                </picture>
+                <figcaption class="portrait-plaque">Sanjai S • House Slytherin</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About: The Sorting Hat -->
+    <section id="sorting-hat" class="section" aria-labelledby="sorting-hat-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">The Sorting Ceremony</p>
+          <h2 id="sorting-hat-heading" class="section-heading">The Sorting Hat</h2>
+          <p class="section-subtitle">Tactical foresight from the chessboard applied to distributed backend and agentic AI systems.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <div class="sorting-hat-stage">
+          <div id="hat-svg-wrap" class="hat-svg-wrap animate-reveal">
+            <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="hatBodyGrad" x1="110" y1="14" x2="110" y2="178" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6b4a2b"/>
+                  <stop offset="55%" stop-color="#48301b"/>
+                  <stop offset="100%" stop-color="#2b1c0f"/>
+                </linearGradient>
+                <linearGradient id="hatBandGrad" x1="48" y1="138" x2="172" y2="146" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1b6b45"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#1b6b45"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="110" cy="166" rx="94" ry="20" fill="url(#hatBodyGrad)" stroke="#d4af37" stroke-width="2.2"/>
+              <path d="M52 156C58 118 68 86 76 58C82 36 105 16 138 22C150 24 156 34 146 44C133 56 138 78 148 102C156 122 164 142 168 156C136 168 84 168 52 156Z" fill="url(#hatBodyGrad)" stroke="#d4af37" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M74 102C92 94 114 96 138 104" stroke="#201309" stroke-width="4" stroke-linecap="round"/>
+              <path d="M84 82L98 88M124 88L138 82" stroke="#e8c86b" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M78 124C98 134 124 134 144 122" stroke="#1b1108" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M62 145C94 154 128 154 158 145" stroke="url(#hatBandGrad)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M110 40L114 54L104 62" stroke="#a68524" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+            </svg>
+            <canvas id="hat-3d-canvas" class="hat-3d-canvas" aria-hidden="true"></canvas>
+            <button id="hat-sort-btn" class="btn-spell hat-btn" type="button">Consult the Sorting Hat</button>
+            <blockquote id="hat-speech" class="hat-speech" aria-live="polite">
+              "Hmm... sharp tactical foresight from seven district chess crowns, resourcefulness under on-call fire, and the quiet ambition to turn 45-minute chaos into 10-minute clarity. Better be... SLYTHERIN!"
+            </blockquote>
+          </div>
+
+          <article id="house-crest-card" class="house-crest-card animate-reveal">
+            <div class="slytherin-banner">House Slytherin • Engineering Crest</div>
+            <div class="house-crest-header">
+              <img src="assets/icons/slytherin-serpent-emblem.svg" alt="Slytherin serpent emblem" width="56" height="65">
+              <div>
+                <h3>Sanjai S — House Slytherin</h3>
+                <p class="diploma-issuer">Ambition • Resourcefulness • Precision</p>
+              </div>
+            </div>
+            <div id="about-bio" class="about-bio">
+              <p class="drop-cap">A payment settles in seconds. A production alert can send you digging through logs for hours. A turn of a dial can start a conversation with AI. I have built production software behind all three.</p>
+              <p>Currently Founding Engineer at GENEWORKS AI, I architect Python/FastAPI microservices, tool-calling agents, and pgvector memory for an AI personal assistant running across a physical dial-based device, web, and mobile app.</p>
+              <p>Previously, I cut incident diagnosis time ~40% and helped lift SLA compliance from 78% to 93% at Motorq, built idempotent payment webhook handling for 50K+ daily transactions at Zoho Payments, and shipped SIP/VoIP AI voice calling at Vizh AI Solutions.</p>
+            </div>
+            <p id="chess-note" class="about-bio">
+              Away from code, I was a seven-time district chess champion in school and represented SASTRA University on the Chess Team (2023–2026). My favorite positions are still the ones where the obvious move deserves a second look.
+            </p>
+            <ul id="house-traits" class="house-traits" aria-label="House Slytherin engineering traits">
+              <li class="house-trait">High-Impact Ambition</li>
+              <li class="house-trait">Resourceful Automation</li>
+              <li class="house-trait">Strategic Foresight</li>
+              <li class="house-trait">End-to-End Ownership</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills: The Potions Classroom -->
+    <section id="potions" class="section" aria-labelledby="potions-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">Dungeon Brews &amp; Elixirs</p>
+          <h2 id="potions-heading" class="section-heading">The Potions Classroom</h2>
+          <p class="section-subtitle">Carefully brewed elixirs of backend architecture, agentic orchestration, cloud infrastructure, and observability.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+        <div id="skills-grid" class="skills-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Experience & Education: The Marauder's Map -->
+    <section id="marauders-map" class="section" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">Chronicles of Production &amp; Academia</p>
+          <h2 id="map-heading" class="section-heading">The Marauder's Map</h2>
+          <p class="section-subtitle">Every footprint across production systems, fintech rails, and SASTRA University.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <div class="marauder-map animate-reveal">
+          <div class="map-header">
+            <div id="map-easter-egg" class="map-easter-egg">
+              <span class="map-ribbon">I solemnly swear that I am up to no good</span>
+            </div>
+            <button id="map-toggle-btn" class="map-toggle-btn" type="button" aria-expanded="false" aria-controls="map-secret">
+              Mischief Managed
+            </button>
+            <div id="map-secret" class="map-secret" aria-hidden="true">
+              Map enchanted: tracing footsteps from Thirukoilur &amp; SASTRA University through Vizh AI Solutions, Zoho Payments, Motorq, and GENEWORKS AI.
+            </div>
+          </div>
+
+          <div class="marauder-travel-grid">
+            <aside class="map-year-sticky" aria-label="Time-travel year indicator">
+              <p class="map-time-kicker">Let's go back in time</p>
+              <div class="year-spiral-dial" aria-hidden="false">
+                <canvas id="blackhole-canvas" class="blackhole-canvas" width="220" height="220" aria-hidden="true"></canvas>
+                <span id="map-current-year" class="year-spiral-value">2026</span>
+              </div>
+            </aside>
+            <div id="map-timeline" class="map-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projects: The Room of Requirement -->
+    <section id="room-of-requirement" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">Tenth-Floor Conjurations</p>
+          <h2 id="projects-heading" class="section-heading">The Room of Requirement</h2>
+          <p class="section-subtitle">Ten engineered artifacts spanning AI/ML, full-stack systems, and robotics &amp; IoT.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <div id="project-filters" class="project-filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-pill is-active" type="button" data-filter="all">All Spells</button>
+          <button class="filter-pill" type="button" data-filter="aiml">AI / ML</button>
+          <button class="filter-pill" type="button" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-pill" type="button" data-filter="robotics">Robotics &amp; IoT</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Upahaar: The Gift of the Hallows -->
+    <section id="upahaar" class="section" aria-labelledby="upahaar-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">Community &amp; Leadership</p>
+          <h2 id="upahaar-heading" class="section-heading">Upahaar: The Gift of the Hallows</h2>
+          <p class="section-subtitle">3 years 6 months of student-led fundraising for orphanages, old age homes, and schools for differently abled children.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <article id="upahaar-card" class="upahaar-card animate-reveal">
+          <div class="snake-frame-wrap">
+            <figure class="polaroid-frame">
+              <picture>
+                <source srcset="assets/images/upahaar-image.webp" type="image/webp">
+                <img class="polaroid-img" src="assets/images/upahaar-image.jpg" alt="Sanjai S with the KS Upahaar student volunteer team" width="1100" height="732" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="polaroid-caption">KS Upahaar • Jan 2023 – Jun 2026</figcaption>
+            </figure>
+          </div>
+
+          <div id="upahaar-details" class="upahaar-details">
+            <span class="upahaar-badge">KS Upahaar • 3 years 6 months</span>
+            <h3>Lead &amp; Core Team Member</h3>
+            <p class="about-bio">
+              I served as a student lead at KS Upahaar, a student-run community service club at SASTRA University. I supported the club’s outreach and fundraising efforts for children’s homes, old-age homes, government schools, and special care facilities.
+            </p>
+            <div class="upahaar-roles">
+              <div class="upahaar-role-item">
+                <h4>Lead (Mar 2025 – Jun 2026)</h4>
+                <p>The club organizes visits to these communities and provides essentials such as books, clothes, and utensils. It also raises funds through initiatives like Fun’d Pandrom during Kuruksastra, SASTRA’s annual cultural festival.</p>
+              </div>
+              <div class="upahaar-role-item">
+                <h4>Core Team Member (Jan 2023 – Mar 2025)</h4>
+                <p>Planned and ran campus fundraising events and games activities whose proceeds directly funded orphanages, old age homes, and schools for differently abled children.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Certificates: Hall of Diplomas -->
+    <section id="hall-of-diplomas" class="section" aria-labelledby="diplomas-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">O.W.L.s, N.E.W.T.s &amp; Verified Scrolls</p>
+          <h2 id="diplomas-heading" class="section-heading">Hall of Diplomas</h2>
+          <p class="section-subtitle">Ten verified parchment certificates from NPTEL, Selfmade Ninja Academy, and Udemy — click any scroll to inspect in full.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <div id="diploma-grid" class="diploma-grid"></div>
+
+        <div id="other-certs-parchment" class="other-certs-parchment animate-reveal">
+          <h3 class="other-certs-title">Additional Specialized Scrolls &amp; Diplomas</h3>
+          <ul id="other-certs-list" class="other-certs-list">
+            <li class="other-cert-item">Complete Agentic AI Bootcamp With LangGraph and Langchain</li>
+            <li class="other-cert-item">Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP</li>
+            <li class="other-cert-item">Complete MLOps Bootcamp With 10+ End To End ML Projects</li>
+            <li class="other-cert-item">Complete Generative AI Course With Langchain and Huggingface</li>
+            <li class="other-cert-item">Complete Data Science, Machine Learning, DL, NLP Bootcamp</li>
+            <li class="other-cert-item">DCA - Diploma in Computer Application (NCC Computer Education, Accredited by Govt. of India)</li>
+            <li class="other-cert-item">Hindi Praveen (Uttarardh) (Central Hindi Directorate, Govt. of India)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Achievements: The Daily Prophet -->
+    <section id="daily-prophet" class="section" aria-labelledby="prophet-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">Wizarding Engineering Gazette</p>
+          <h2 id="prophet-heading" class="section-heading">The Daily Prophet</h2>
+          <p class="section-subtitle">Front-page engineering dispatches, chess championships, and academic distinctions.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <article id="prophet-sheet" class="prophet-sheet animate-reveal">
+          <header class="prophet-masthead">
+            <p class="prophet-banner">The Daily Prophet</p>
+            <div class="prophet-meta-bar">
+              <span>Special Engineering Edition · Slytherin Dispatch</span>
+            </div>
+          </header>
+
+          <div id="prophet-columns" class="prophet-columns">
+            <div class="prophet-lead">
+              <h3 class="prophet-headline">When the Pager Rang, He Looked for the Pattern</h3>
+              <p class="prophet-byline">At Motorq, tracing a recurring customer incident to its root cause saved $65,000.</p>
+              <figure class="prophet-moving-frame">
+                <div class="prophet-moving-img">
+                  <picture>
+                    <source srcset="assets/images/daily-prophet-image.webp" type="image/webp">
+                    <img src="assets/images/daily-prophet-image.jpg" alt="Sanjai S speaking at a university event" width="1200" height="676" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption class="prophet-moving-caption">Sanjai S — Backend &amp; Agentic AI Engineer</figcaption>
+              </figure>
+              <p class="drop-cap">
+                Sanjai S followed the trail through logs and telemetry to find what kept bringing the same incident back. He also built 11 AI workflows for on-call work, including tools that helped engineers triage alerts, search roughly 3,000 past support tickets, and hand off unresolved incidents at shift change. The workflows saved an estimated 15 engineer-hours a week. Across his time on call, he resolved 50+ production alerts and fixed 20+ bugs. SLA compliance rose from 78% to 93%.
+              </p>
+            </div>
+            <div class="prophet-article">
+              <div class="prophet-article-item">
+                <h4>One Payment. One Update.</h4>
+                <p>At Zoho Payments, Sanjai built Java components for a payment processor handling 50,000+ UPI and card transactions a day. His webhook improvements reduced failed or duplicate updates by about 30%. He also helped remove hardcoded secrets from a codebase shared by six teams.</p>
+              </div>
+              <div class="prophet-article-item">
+                <h4>A Robotic Arm That Takes Voice Commands</h4>
+                <p>At SASTRA, Sanjai built a voice-controlled robotic arm and worked on an Arduino-powered manipulator. The software had to do more than produce the right output on a screen. It had to make the hardware move.</p>
+              </div>
+              <div class="prophet-article-item">
+                <h4>A Different Kind of Lead</h4>
+                <p>As a student lead at KS Upahaar, Sanjai supported community outreach and fundraising. The student-run club visits children’s homes, old-age homes, government schools, bringing essentials such as books and clothing.</p>
+              </div>
+              <div class="prophet-article-item">
+                <h4>Seven District Titles, Then the University Team</h4>
+                <p>Sanjai won seven district chess championships in school and went on to represent SASTRA University at inter-university tournaments.</p>
+              </div>
+              <div class="prophet-article-item">
+                <h4>From the Campus Desk</h4>
+                <p>620+ coding problems solved across LeetCode and GeeksforGeeks. Sanjai also helped peers prepare for technical interviews through DSA, aptitude, and reasoning practice.</p>
+                <p>NPTEL results: 95% in Human Computer Interaction · 94% in Programming in Java (75/75 on the exam) · 93% in Practical Cyber Security · 91% in The Joy of Computing Using Python.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. Contact: Owl Post -->
+    <section id="owl-post" class="section" aria-labelledby="owl-post-heading">
+      <div class="container">
+        <div class="section-header animate-reveal">
+          <p class="section-eyebrow">Send a Parchment</p>
+          <h2 id="owl-post-heading" class="section-heading">Owl Post</h2>
+          <p class="section-subtitle">Dispatch an owl for backend engineering, agentic AI roles, or technical collaborations.</p>
+          <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
+        </div>
+
+        <div class="owl-post-layout">
+          <div class="owl-post-info animate-reveal">
+            <h3>Wax-Sealed Guild Channels</h3>
+            <p class="about-bio">
+              Reach out directly via <a href="mailto:sanjaisk83@gmail.com">sanjaisk83@gmail.com</a> or connect through any sealed guild crest below.
+            </p>
+            <div id="wax-seals-row" class="wax-seals-row" aria-label="Social and coding profile links">
+              <a class="wax-seal-btn" href="https://linkedin.com/in/thesanjai" target="_blank" rel="noopener noreferrer">
+                <img src="assets/icons/wax-seal.svg" alt="" width="18" height="18" aria-hidden="true">
+                <span>LinkedIn</span>
+              </a>
+              <a class="wax-seal-btn" href="https://github.com/thesanjai" target="_blank" rel="noopener noreferrer">
+                <img src="assets/icons/wax-seal.svg" alt="" width="18" height="18" aria-hidden="true">
+                <span>GitHub</span>
+              </a>
+              <a class="wax-seal-btn" href="https://leetcode.com/u/thesanjai" target="_blank" rel="noopener noreferrer">
+                <img src="assets/icons/wax-seal.svg" alt="" width="18" height="18" aria-hidden="true">
+                <span>LeetCode</span>
+              </a>
+              <a class="wax-seal-btn" href="https://geeksforgeeks.org/user/sanjai909/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/icons/wax-seal.svg" alt="" width="18" height="18" aria-hidden="true">
+                <span>GeeksforGeeks</span>
+              </a>
+              <a class="wax-seal-btn" href="mailto:sanjaisk83@gmail.com">
+                <img src="assets/icons/wax-seal.svg" alt="" width="18" height="18" aria-hidden="true">
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="owl-post-form" class="parchment-form animate-reveal" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="owl-name">Your Name</label>
+              <input id="owl-name" name="name" class="form-input" type="text" required autocomplete="name" placeholder="Your name or organization">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="owl-email">Owl Return Address (Email)</label>
+              <input id="owl-email" name="email" class="form-input" type="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="owl-subject">Scroll Subject</label>
+              <input id="owl-subject" name="subject" class="form-input" type="text" required placeholder="Backend / Agentic AI Opportunity">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="owl-message">Parchment Message</label>
+              <textarea id="owl-message" name="message" class="form-textarea" required placeholder="Write your message for Sanjai S..."></textarea>
+            </div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn-wax">Dispatch Owl</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="project-modal" class="modal-parchment" tabindex="-1">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close project details">✕</button>
+      <div id="modal-header" class="modal-header">
+        <h3 id="modal-title" class="project-title">Project Details</h3>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Certificate parchment viewer" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close certificate viewer">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous certificate">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" class="lightbox-img" alt="Certificate preview">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next certificate">›</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footer-snake-stage" class="footer-snake-stage" aria-hidden="true">
+        <canvas id="footer-snake-canvas" aria-hidden="true"></canvas>
+      </div>
+      <p class="footer-quote">Mischief Managed</p>
+      <button id="broom-top-btn" class="broom-top-btn" type="button" aria-label="Fly to top of page">
+        <img src="assets/icons/broomstick.svg" alt="" width="20" height="20" aria-hidden="true">
+        <span>Fly to Top</span>
+      </button>
+      <p>&copy; <span id="footer-year">2026</span> Sanjai S. Built with semantic HTML5, modern CSS, ES Modules, and GSAP.</p>
+      <p class="legal-note">Fan-made tribute. Not affiliated with or endorsed by J.K. Rowling, Warner Bros. or Wizarding World.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Wax Seal Ornament">
+  <defs>
+    <radialGradient id="waxBody" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#a83333"/>
+      <stop offset="55%" stop-color="#7a1c1c"/>
+      <stop offset="100%" stop-color="#470d0d"/>
+    </radialGradient>
+    <radialGradient id="waxInner" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#8b2323"/>
+      <stop offset="100%" stop-color="#5a1212"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Irregular organic outer wax edge -->
+  <path d="M48 6 C57 6 63 10 70 12 C78 14 84 21 86 29 C88 37 91 44 89 53 C87 61 85 69 79 75 C73 81 66 87 57 88 C49 89 41 91 33 87 C25 84 18 79 14 71 C9 63 6 55 8 46 C9 38 11 29 17 22 C23 15 30 11 38 8 C42 6 45 6 48 6 Z"
+        fill="url(#waxBody)" stroke="#380909" stroke-width="1.5"/>
+
+  <!-- Pressed wax rim -->
+  <circle cx="48" cy="48" r="29" fill="url(#waxInner)" stroke="#b84a4a" stroke-opacity="0.55" stroke-width="2.5"/>
+  <circle cx="48" cy="48" r="25" fill="none" stroke="#3c0b0b" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- Embossed monogram / geometric star-and-quill motif in wax & subtle gold sheen -->
+  <path d="M48 27 L52 43 L68 48 L52 53 L48 69 L44 53 L28 48 L44 43 Z"
+        fill="#d4af37" fill-opacity="0.24" stroke="#e8c86b" stroke-opacity="0.75" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="5" fill="none" stroke="#e8c86b" stroke-opacity="0.8" stroke-width="1.5"/>
+
+  <!-- Subtle specular highlight -->
+  <path d="M24 30 C29 21 38 16 49 16" fill="none" stroke="#e59898" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
