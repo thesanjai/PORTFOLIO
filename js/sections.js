@@ -95,9 +95,11 @@ function renderHero(data) {
 
   const roleEl = document.getElementById('hero-role');
   if (roleEl && hero.role) {
-    roleEl.textContent = hero.currentPosition
-      ? `${hero.role} • ${hero.currentPosition}`
-      : hero.role;
+    roleEl.textContent = '';
+    roleEl.appendChild(createEl('span', 'hero-tagline-line', hero.role));
+    if (hero.currentPosition) {
+      roleEl.appendChild(createEl('span', 'hero-tagline-line', hero.currentPosition));
+    }
   }
 }
 
@@ -340,18 +342,33 @@ function initMarauderTimeTravel(timeline) {
     }
   };
 
+  const stickyEl = travelGrid.querySelector('.map-year-sticky');
+
   const getTargetProgress = () => {
-    const viewportH = window.innerHeight || 800;
-    const focusY = viewportH * 0.48;
     const gridRect = travelGrid.getBoundingClientRect();
-    const totalSpan = Math.max(1, gridRect.height - viewportH * 0.32);
-    return Math.min(1, Math.max(0, (focusY - gridRect.top) / totalSpan));
+    const stickyTop = stickyEl ? parseFloat(window.getComputedStyle(stickyEl).top) || 88 : 88;
+    const stickyHeight = stickyEl ? stickyEl.offsetHeight : 360;
+    const stickyTravel = Math.max(1, gridRect.height - stickyHeight);
+    const effectiveTravel = Math.max(1, stickyTravel * 0.85);
+    return Math.min(1, Math.max(0, (stickyTop - gridRect.top) / effectiveTravel));
   };
 
   const applyWalkerPose = (progress) => {
     if (!walkerEl) return;
-    const walkerPct = (2 + progress * 90).toFixed(2);
-    walkerEl.style.setProperty('--walker-y', `${walkerPct}%`);
+    const firstStop = stops[0];
+    const lastStop = stops[stops.length - 1];
+    if (firstStop && lastStop) {
+      const timelineRect = timeline.getBoundingClientRect();
+      const firstRect = firstStop.getBoundingClientRect();
+      const lastRect = lastStop.getBoundingClientRect();
+      const startY = Math.max(16, firstRect.top - timelineRect.top + Math.min(firstRect.height * 0.25, 36));
+      const endY = Math.max(startY + 1, lastRect.top - timelineRect.top + Math.min(lastRect.height * 0.5, 64));
+      const walkerY = startY + progress * (endY - startY);
+      walkerEl.style.setProperty('--walker-y', `${walkerY.toFixed(1)}px`);
+    } else {
+      const walkerPct = (2 + progress * 90).toFixed(2);
+      walkerEl.style.setProperty('--walker-y', `${walkerPct}%`);
+    }
 
     if (!leftFoot || !rightFoot || isReducedMotion()) return;
 
@@ -388,6 +405,9 @@ function initMarauderTimeTravel(timeline) {
     applyWalkerPose(currentProgress);
     updateYearFromStops();
 
+    // Expose eased scroll progress (0..1) for 3D Circular Black Serpent scaling
+    window.__marauderScrollProgress = currentProgress;
+
     // Decay black hole rotational boost smoothly when scrolling stops
     boostValue *= 0.9;
     if (boostValue < 0.01) boostValue = 0;
@@ -408,6 +428,7 @@ function initMarauderTimeTravel(timeline) {
   };
 
   currentProgress = getTargetProgress();
+  window.__marauderScrollProgress = currentProgress;
   applyWalkerPose(currentProgress);
   updateYearFromStops();
 
@@ -420,6 +441,7 @@ function initMarauderTimeTravel(timeline) {
       window.removeEventListener('scroll', onWindowScroll);
       window.removeEventListener('resize', onWindowScroll);
       window.__blackHoleScrollBoost = 0;
+      window.__marauderScrollProgress = 0;
     },
     { once: true }
   );
@@ -892,6 +914,99 @@ function renderCertificates(data, options = {}) {
     }
   });
 
+  function createScrollRod(modClass) {
+    const rod = createEl('div', `scroll-rod ${modClass}`);
+    rod.setAttribute('aria-hidden', 'true');
+    rod.appendChild(createEl('span', 'scroll-cap scroll-cap--left'));
+    rod.appendChild(createEl('span', 'scroll-cap scroll-cap--right'));
+    return rod;
+  }
+
+  function bindAncientScrollInteraction(scrollEl) {
+    if (!scrollEl) return;
+
+    let tiltRaf = null;
+    let targetRotX = 0;
+    let targetRotY = 0;
+
+    const applyTilt = () => {
+      tiltRaf = null;
+      if (!scrollEl.classList.contains('is-unrolled') || isReducedMotion()) {
+        scrollEl.style.transform = '';
+        return;
+      }
+      scrollEl.style.transform = `perspective(900px) rotateX(${targetRotX.toFixed(2)}deg) rotateY(${targetRotY.toFixed(2)}deg)`;
+    };
+
+    const resetScroll = () => {
+      scrollEl.classList.remove('is-unrolled');
+      targetRotX = 0;
+      targetRotY = 0;
+      if (tiltRaf !== null) {
+        window.cancelAnimationFrame(tiltRaf);
+        tiltRaf = null;
+      }
+      scrollEl.style.transform = '';
+    };
+
+    scrollEl.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      scrollEl.classList.add('is-unrolled');
+    });
+
+    scrollEl.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch' || isReducedMotion()) return;
+        scrollEl.classList.add('is-unrolled');
+        const rect = scrollEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+        targetRotY = nx * 3.2;
+        targetRotX = -ny * 2.6;
+        if (tiltRaf === null) {
+          tiltRaf = window.requestAnimationFrame(applyTilt);
+        }
+      },
+      { passive: true }
+    );
+
+    scrollEl.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      resetScroll();
+    });
+
+    scrollEl.addEventListener('focusin', () => {
+      scrollEl.classList.add('is-unrolled');
+    });
+
+    scrollEl.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        if (!scrollEl.contains(document.activeElement)) {
+          resetScroll();
+        }
+      }, 0);
+    });
+
+    const peekHeader = scrollEl.querySelector('.scroll-peek');
+    if (peekHeader) {
+      peekHeader.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.closest('button, a')) {
+          return;
+        }
+        const isTouchLike =
+          window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+          event.pointerType === 'touch';
+        if (isTouchLike) {
+          scrollEl.classList.toggle('is-unrolled');
+        }
+      });
+    }
+  }
+
+  const waxSealIcon = data.site?.icons?.waxSeal || 'assets/icons/wax-seal.svg';
+
   if (gridEl) {
     gridEl.textContent = '';
     const fragment = document.createDocumentFragment();
@@ -906,8 +1021,24 @@ function renderCertificates(data, options = {}) {
     };
 
     visualCerts.forEach((cert, idx) => {
-      const card = createEl('article', 'diploma-scroll animate-reveal');
+      const card = createEl('article', 'diploma-scroll diploma-card ancient-scroll animate-reveal');
+      card.tabIndex = 0;
 
+      const stage = createEl('div', 'astral-scroll-stage');
+
+      const scrollCanvas = document.createElement('canvas');
+      scrollCanvas.className = 'astral-scroll-canvas';
+      scrollCanvas.setAttribute('data-astral-scroll-canvas', '');
+      scrollCanvas.setAttribute('aria-hidden', 'true');
+      stage.appendChild(scrollCanvas);
+
+      const sheet = createEl('div', 'scroll-parchment-sheet scroll-overlay-sheet');
+
+      const peek = createEl('div', 'scroll-peek');
+      peek.appendChild(createEl('p', 'diploma-issuer', cert.issuer || ''));
+      sheet.appendChild(peek);
+
+      const body = createEl('div', 'scroll-body');
       const thumbWrap = createEl('div', 'diploma-thumb-wrap');
       const img = document.createElement('img');
       img.className = 'diploma-thumb';
@@ -921,20 +1052,37 @@ function renderCertificates(data, options = {}) {
         }
       });
       thumbWrap.appendChild(img);
-      card.appendChild(thumbWrap);
+      body.appendChild(thumbWrap);
 
       const meta = createEl('div', 'diploma-meta');
-      meta.appendChild(createEl('h3', 'diploma-title', cert.title || ''));
-
-      const issuerLine = [cert.issuer, cert.date, cert.score].filter(isVerifiedText).join(' • ');
-      meta.appendChild(createEl('p', 'diploma-issuer', issuerLine));
+      const detailsLine = [
+        cert.date,
+        isVerifiedText(cert.score) ? cert.score : '',
+        isVerifiedText(cert.credentialId) ? `ID: ${cert.credentialId}` : '',
+      ]
+        .filter(Boolean)
+        .join(' • ');
+      if (detailsLine) {
+        meta.appendChild(createEl('p', 'diploma-issuer', detailsLine));
+      }
 
       const openBtn = createEl('button', 'btn-ghost diploma-open-btn', 'Examine Scroll');
       openBtn.type = 'button';
-      openBtn.addEventListener('click', () => openLightbox(idx, openBtn));
+      openBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        openLightbox(idx, openBtn);
+      });
       meta.appendChild(openBtn);
+      body.appendChild(meta);
 
-      card.appendChild(meta);
+      sheet.appendChild(body);
+      stage.appendChild(sheet);
+      card.appendChild(stage);
+
+      const captionBelow = createEl('div', 'diploma-caption-below');
+      captionBelow.appendChild(createEl('h3', 'diploma-title', cert.title || ''));
+      card.appendChild(captionBelow);
+
       fragment.appendChild(wrapCardWithSnakeFrame(card));
     });
 
@@ -1025,6 +1173,33 @@ function renderDailyProphet(data) {
   }
 
   appendMultiParagraphs(lead, leadStory.body, 'drop-cap');
+
+  const ledger = createEl('aside', 'prophet-ledger-box');
+  ledger.appendChild(createEl('h4', 'prophet-ledger-title', 'Ministry Ledger · Verified Dispatches'));
+
+  const ledgerGrid = createEl('dl', 'prophet-ledger-grid');
+  const ledgerMetrics = [
+    { value: '$65,000', label: 'Incident root-cause savings at Motorq' },
+    { value: '78% → 93%', label: 'On-call SLA lift via 11 AI workflows' },
+    { value: '50,000+', label: 'Daily UPI & card txns at Zoho Payments' },
+    { value: '620+', label: 'Problems solved on LeetCode & GfG' },
+  ];
+  for (const item of ledgerMetrics) {
+    const row = createEl('div', 'prophet-ledger-stat');
+    row.appendChild(createEl('dt', 'prophet-ledger-value', item.value));
+    row.appendChild(createEl('dd', 'prophet-ledger-label', item.label));
+    ledgerGrid.appendChild(row);
+  }
+  ledger.appendChild(ledgerGrid);
+
+  ledger.appendChild(
+    createEl(
+      'p',
+      'prophet-ledger-note',
+      'Editor’s Dispatch: Across founding engineering at GENEWORKS AI, fintech rails at Zoho Payments, and telemetry systems at Motorq, every architecture is built for deterministic reliability, clean observability, and measurable production impact.'
+    )
+  );
+  lead.appendChild(ledger);
 
   const articlesWrap = createEl('div', 'prophet-article');
   for (const dispatch of achievements.dispatches || []) {
@@ -1173,59 +1348,14 @@ function renderOwlPost(data) {
 
       const recipient = contact.email || 'sanjaisk83@gmail.com';
       const formattedBody = `From: ${name} (${email})\n\n${message}`;
-      const endpoint =
-        contact.formsubmitEndpoint || `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        recipient
+      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
 
-      const originalBtnLabel = submitBtn ? submitBtn.textContent : 'Dispatch Owl';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending Owl...';
-      }
-
-      let delivered = false;
-      if (isValidUrl(endpoint)) {
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              name,
-              email,
-              _subject: subject,
-              message,
-              _captcha: 'false',
-            }),
-          });
-          if (response.ok) {
-            const payload = await response.json().catch(() => ({}));
-            if (payload.success !== false && payload.success !== 'false') {
-              delivered = true;
-            }
-          }
-        } catch {
-          delivered = false;
-        }
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnLabel || 'Dispatch Owl';
-      }
-
-      if (delivered) {
-        triggerOwlFlyby();
-        statusEl.classList.add('is-success');
-        statusEl.textContent = `Owl dispatched to ${recipient}! Thank you, ${name} — your parchment is on its way.`;
-        appendFallbackControls(statusEl, recipient, subject, formattedBody);
-        form.reset();
-        return;
-      }
-
-      statusEl.classList.add('is-error');
-      statusEl.textContent = `Direct owl relay is offline or blocked here — send immediately to ${recipient} using any option below:`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      triggerOwlFlyby();
+      statusEl.classList.add('is-success');
+      statusEl.textContent = `Opening Gmail to dispatch your owl to ${recipient}...`;
       appendFallbackControls(statusEl, recipient, subject, formattedBody);
     });
   }

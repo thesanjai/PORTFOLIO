@@ -16,7 +16,10 @@ import { initWandCursor } from './cursor.js';
 import { initAnimations } from './animations.js';
 import { initTrainLoader } from './three-loader.js';
 import { initWizardStage, initSortingHat3D } from './three-wizard.js';
-import { initMagicalAtmosphere, initBlackHole3D } from './three-atmosphere.js';
+import { initMagicalAtmosphere } from './three-atmosphere.js';
+import { initHelicalSolarSystem } from './three-solar-system.js';
+import { initAstralScroll3D } from './three-astral-scroll.js';
+import { initSectionArtifacts3D } from './three-artifacts.js';
 import { initSlytherinSnakes, initThemeRope3D } from './three-snakes.js';
 
 /**
@@ -62,7 +65,9 @@ async function bootstrap() {
     wizard: null,
     hat3d: null,
     atmosphere: null,
-    blackHole: null,
+    solarSystem: null,
+    astralScroll: null,
+    sectionArtifacts: null,
     snakes: null,
     themeRope: null,
     portraitCleanup: null,
@@ -80,7 +85,9 @@ async function bootstrap() {
         controllers.wizard?.destroy?.();
         controllers.hat3d?.destroy?.();
         controllers.atmosphere?.destroy?.();
-        controllers.blackHole?.destroy?.();
+        controllers.solarSystem?.destroy?.();
+        controllers.astralScroll?.destroy?.();
+        controllers.sectionArtifacts?.destroy?.();
         controllers.snakes?.destroy?.();
         controllers.themeRope?.destroy?.();
         controllers.portraitCleanup?.();
@@ -127,11 +134,27 @@ async function bootstrap() {
 
     scheduleIdle(() => {
       try {
-        controllers.blackHole = initBlackHole3D();
+        controllers.solarSystem = initHelicalSolarSystem();
       } catch (error) {
-        console.warn('3D Black Hole skipped:', error);
+        console.warn('3D Helical Solar System skipped:', error);
       }
     }, 130);
+
+    scheduleIdle(() => {
+      try {
+        controllers.astralScroll = initAstralScroll3D();
+      } catch (error) {
+        console.warn('3D Astral Scroll skipped:', error);
+      }
+    }, 140);
+
+    scheduleIdle(() => {
+      try {
+        controllers.sectionArtifacts = initSectionArtifacts3D();
+      } catch (error) {
+        console.warn('3D Section Artifacts skipped:', error);
+      }
+    }, 145);
 
     scheduleIdle(() => {
       try {

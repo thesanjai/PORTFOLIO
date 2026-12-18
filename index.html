@@ -240,7 +240,10 @@
           <div class="hero-content">
             <p class="hero-eyebrow">Hogwarts School of Backend &amp; Agentic Systems</p>
             <h1 id="hero-name" class="hero-title">Sanjai S</h1>
-            <p id="hero-role" class="hero-tagline">Software Engineer | Backend &amp; Agentic AI • Founding Engineer @ GENEWORKS AI</p>
+            <p id="hero-role" class="hero-tagline">
+              <span class="hero-tagline-line">Software Engineer | Backend &amp; Agentic AI</span>
+              <span class="hero-tagline-line">Founding Engineer @ GENEWORKS AI</span>
+            </p>
             <div class="hero-social-row" aria-label="Social profiles">
               <a class="hero-social-btn" href="https://linkedin.com/in/thesanjai" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 0 0 4.98 2.49 2.49 0 0 0 0-4.98ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.65 8.65 22 11.3 22 14.7V21h-4v-5.55c0-1.32-.03-3.02-1.84-3.02-1.85 0-2.13 1.44-2.13 2.92V21h-4V9Z"/></svg>
@@ -249,6 +252,10 @@
               <a class="hero-social-btn" href="https://github.com/thesanjai" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.46-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
                 <span>GitHub</span>
+              </a>
+              <a class="hero-social-btn" href="https://leetcode.com/u/thesanjai" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.48 2.48a1.25 1.25 0 0 1 1.77 0l1.94 1.94a1.25 1.25 0 1 1-1.77 1.77L14.36 5.13l-5.73 5.73a2.5 2.5 0 0 0 0 3.54l3.54 3.54a2.5 2.5 0 0 0 3.54 0l1.06-1.06a1.25 1.25 0 1 1 1.77 1.77l-1.06 1.06a5 5 0 0 1-7.07 0l-3.54-3.54a5 5 0 0 1 0-7.07l6.61-6.62Zm-1.15 9.15h7.42a1.25 1.25 0 1 1 0 2.5h-7.42a1.25 1.25 0 1 1 0-2.5Z"/></svg>
+                <span>LeetCode</span>
               </a>
             </div>
             <div class="hero-cta">
@@ -350,6 +357,10 @@
           <p class="section-subtitle">Carefully brewed elixirs of backend architecture, agentic orchestration, cloud infrastructure, and observability.</p>
           <svg class="snake-divider snake-divider-svg" viewBox="0 0 360 32" aria-hidden="true" style="margin-inline: auto;"></svg>
         </div>
+        <div class="artifact-stage artifact-stage--potions animate-reveal">
+          <canvas id="potions-cauldron-canvas" class="artifact-canvas" aria-label="Interactive 3D Apothecary Cauldron"></canvas>
+          <span class="artifact-hint">Drag to inspect • Apothecary Cauldron</span>
+        </div>
         <div id="skills-grid" class="skills-grid" aria-live="polite"></div>
       </div>
     </section>
@@ -378,12 +389,27 @@
           </div>
 
           <div class="marauder-travel-grid">
-            <aside class="map-year-sticky" aria-label="Time-travel year indicator">
-              <p class="map-time-kicker">Let's go back in time</p>
+            <aside class="map-year-sticky" aria-label="Helical Solar System &amp; Time-Travel Dial">
+              <div class="solar-header-row">
+                <p class="map-time-kicker">Let's go back in time</p>
+                <span class="solar-scale-badge">Not to scale</span>
+              </div>
               <div class="year-spiral-dial" aria-hidden="false">
-                <canvas id="blackhole-canvas" class="blackhole-canvas" width="220" height="220" aria-hidden="true"></canvas>
+                <canvas id="blackhole-canvas" class="blackhole-canvas" width="340" height="340" aria-label="Interactive 3D Helical Solar System"></canvas>
                 <span id="map-current-year" class="year-spiral-value">2026</span>
               </div>
+              <div class="solar-controls-bar">
+                <button
+                  type="button"
+                  id="solar-free-explore-btn"
+                  class="solar-free-explore-btn"
+                  aria-pressed="false"
+                  data-idle-label="Free Explore"
+                  data-active-label="Exit Free Explore"
+                >Free Explore</button>
+              </div>
+              <div id="solar-object-list" class="solar-object-list" role="group" aria-label="Solar System Objects"></div>
+              <div id="solar-info-card" class="solar-info-card" aria-live="polite"></div>
             </aside>
             <div id="map-timeline" class="map-timeline"></div>
           </div>
@@ -449,6 +475,10 @@
                 <p>Planned and ran campus fundraising events and games activities whose proceeds directly funded orphanages, old age homes, and schools for differently abled children.</p>
               </div>
             </div>
+            <div class="artifact-stage artifact-stage--upahaar">
+              <canvas id="upahaar-vault-canvas" class="artifact-canvas" aria-label="Interactive 3D Seven-Serpent Vault"></canvas>
+              <span class="artifact-hint">Drag to rotate • Seven-Serpent Vault</span>
+            </div>
           </div>
         </article>
       </div>
@@ -466,17 +496,25 @@
 
         <div id="diploma-grid" class="diploma-grid"></div>
 
-        <div id="other-certs-parchment" class="other-certs-parchment animate-reveal">
-          <h3 class="other-certs-title">Additional Specialized Scrolls &amp; Diplomas</h3>
-          <ul id="other-certs-list" class="other-certs-list">
-            <li class="other-cert-item">Complete Agentic AI Bootcamp With LangGraph and Langchain</li>
-            <li class="other-cert-item">Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP</li>
-            <li class="other-cert-item">Complete MLOps Bootcamp With 10+ End To End ML Projects</li>
-            <li class="other-cert-item">Complete Generative AI Course With Langchain and Huggingface</li>
-            <li class="other-cert-item">Complete Data Science, Machine Learning, DL, NLP Bootcamp</li>
-            <li class="other-cert-item">DCA - Diploma in Computer Application (NCC Computer Education, Accredited by Govt. of India)</li>
-            <li class="other-cert-item">Hindi Praveen (Uttarardh) (Central Hindi Directorate, Govt. of India)</li>
-          </ul>
+        <div id="other-certs-parchment" class="other-certs-parchment ancient-scroll animate-reveal" tabindex="0">
+          <canvas id="astral-scroll-canvas" class="astral-scroll-canvas" data-astral-scroll-canvas aria-label="Interactive 3D Astral Scroll — hover or press Enter to unroll"></canvas>
+          <div class="scroll-parchment-sheet scroll-overlay-sheet">
+            <div class="scroll-peek">
+              <h3 class="other-certs-title">Additional Specialized Scrolls &amp; Diplomas</h3>
+              <span class="diploma-issuer">7 Additional Credentials • Hover or tap scroll to unroll</span>
+            </div>
+            <div class="scroll-body">
+              <ul id="other-certs-list" class="other-certs-list">
+                <li class="other-cert-item">Complete Agentic AI Bootcamp With LangGraph and Langchain</li>
+                <li class="other-cert-item">Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP</li>
+                <li class="other-cert-item">Complete MLOps Bootcamp With 10+ End To End ML Projects</li>
+                <li class="other-cert-item">Complete Generative AI Course With Langchain and Huggingface</li>
+                <li class="other-cert-item">Complete Data Science, Machine Learning, DL, NLP Bootcamp</li>
+                <li class="other-cert-item">DCA - Diploma in Computer Application (NCC Computer Education, Accredited by Govt. of India)</li>
+                <li class="other-cert-item">Hindi Praveen (Uttarardh) (Central Hindi Directorate, Govt. of India)</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -582,6 +620,26 @@
                 <span>Email</span>
               </a>
             </div>
+            <div class="owl-stage-card">
+              <canvas id="owl-post-canvas" class="artifact-canvas artifact-canvas--owl" aria-label="Interactive 3D Messenger Owl"></canvas>
+              <div class="owl-controls">
+                <button
+                  type="button"
+                  id="owl-model-toggle"
+                  class="owl-model-toggle"
+                  data-mode="exploded"
+                  aria-pressed="false"
+                >
+                  <span class="owl-toggle-label">Exploded Owl View</span>
+                </button>
+                <div class="owl-explode-control">
+                  <label class="owl-explode-label" for="owl-explode-range">
+                    Assemble / Explode <span id="owl-explode-value">0%</span>
+                  </label>
+                  <input type="range" id="owl-explode-range" min="0" max="100" value="0">
+                </div>
+              </div>
+            </div>
           </div>
 
           <form id="owl-post-form" class="parchment-form animate-reveal" novalidate>
@@ -641,8 +699,8 @@
         <img src="assets/icons/broomstick.svg" alt="" width="20" height="20" aria-hidden="true">
         <span>Fly to Top</span>
       </button>
-      <p>&copy; <span id="footer-year">2026</span> Sanjai S. Built with semantic HTML5, modern CSS, ES Modules, and GSAP.</p>
-      <p class="legal-note">Fan-made tribute. Not affiliated with or endorsed by J.K. Rowling, Warner Bros. or Wizarding World.</p>
+      <p class="footer-credit">Sanjai Sivakumar</p>
+      <p class="footer-degree">B.Tech Computer Science and Business Systems (CSBS) with Minor Specialization in Robotics and Automation</p>
     </div>
   </footer>
 </body>

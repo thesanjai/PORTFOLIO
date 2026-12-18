@@ -101,7 +101,7 @@ function createFloatingSpellbook(glowTex) {
   runeGlow.position.set(0, 0.35, 0);
   book.add(runeGlow);
 
-  return { book, leftFlap, rightFlap, runeGlow };
+  return { book, leftFlap, rightFlap, runeGlow, coverMat, spineMat, pageMat };
 }
 
 /**
@@ -243,7 +243,7 @@ export function initMagicalAtmosphere() {
     const dist = camera.position.z - backdropGroup.position.z;
     const viewH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist;
     const viewW = viewH * camera.aspect;
-    const overscan = 1.18;
+    const overscan = 1.28;
     let planeW = viewW * overscan;
     let planeH = planeW / backdropAspect;
     if (planeH < viewH * overscan) {
@@ -257,7 +257,7 @@ export function initMagicalAtmosphere() {
 
   const THEME_BACKDROPS = {
     nox: ['assets/images/bg-black.webp', 'assets/images/bg-black.jpg'],
-    lumos: ['assets/images/bg-white.webp', 'assets/images/bg-white.jpg'],
+    lumos: ['assets/images/bg-black.webp', 'assets/images/bg-black.jpg'],
   };
   const texLoader = new THREE.TextureLoader();
   const themeTextures = { nox: null, lumos: null };
@@ -431,6 +431,8 @@ export function initMagicalAtmosphere() {
 
   // 4. Lazy-loaded Floating Candles (38 scattered on desktop, 14 on mobile) & Broomstick
   const candleInstances = [];
+  let blackCandleTemplate = null;
+  let blackSpellbook = null;
   let broomInstance = null;
 
   const desktopCandleCount = 38;
@@ -477,6 +479,14 @@ export function initMagicalAtmosphere() {
           model.scale.setScalar(spec.scale);
           holder.add(model);
 
+          let blackModel = null;
+          if (blackCandleTemplate) {
+            blackModel = blackCandleTemplate.clone(true);
+            blackModel.scale.setScalar(spec.scale);
+            blackModel.visible = false;
+            holder.add(blackModel);
+          }
+
           // Soft warm candle flame halo
           const flameHalo = new THREE.Sprite(
             new THREE.SpriteMaterial({
@@ -502,6 +512,8 @@ export function initMagicalAtmosphere() {
           scene.add(holder);
           candleInstances.push({
             holder,
+            lightModel: model,
+            blackModel,
             flameHalo,
             light,
             spec,
@@ -510,6 +522,34 @@ export function initMagicalAtmosphere() {
             bobAmp: 0.14 + Math.random() * 0.14,
           });
         });
+        syncCandleAndBookTheme(getCurrentThemeKey() === 'lumos');
+      })
+      .catch(() => {});
+
+    loadNormalizedGLB('assets/models/black-candle.glb', 0.82)
+      .then((template) => {
+        if (disposed) return;
+        blackCandleTemplate = template;
+        for (const c of candleInstances) {
+          if (!c.blackModel) {
+            const bm = template.clone(true);
+            bm.scale.setScalar(c.spec.scale);
+            bm.visible = false;
+            c.holder.add(bm);
+            c.blackModel = bm;
+          }
+        }
+        syncCandleAndBookTheme(getCurrentThemeKey() === 'lumos');
+      })
+      .catch(() => {});
+
+    loadNormalizedGLB('assets/models/black-spellbook.glb', 1.35)
+      .then((bookModel) => {
+        if (disposed) return;
+        bookModel.visible = false;
+        scene.add(bookModel);
+        blackSpellbook = bookModel;
+        syncCandleAndBookTheme(getCurrentThemeKey() === 'lumos');
       })
       .catch(() => {});
 
@@ -545,20 +585,47 @@ export function initMagicalAtmosphere() {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
 
+  const syncCandleAndBookTheme = (isLumos) => {
+    for (const c of candleInstances) {
+      if (c.lightModel && c.blackModel) {
+        c.lightModel.visible = !isLumos;
+        c.blackModel.visible = isLumos;
+      } else if (c.lightModel) {
+        c.lightModel.visible = true;
+      }
+    }
+
+    if (spellbook) {
+      if (isLumos && !blackSpellbook) {
+        spellbook.coverMat.color.setHex(0x111317);
+        spellbook.spineMat.color.setHex(0x111317);
+        spellbook.pageMat.color.setHex(0x1c2026);
+        spellbook.pageMat.emissiveIntensity = 0.05;
+      } else {
+        spellbook.coverMat.color.setHex(0x0b3d2e);
+        spellbook.spineMat.color.setHex(0xd4af37);
+        spellbook.pageMat.color.setHex(0xf4e7c5);
+        spellbook.pageMat.emissiveIntensity = 0.35;
+      }
+    }
+  };
+
   const applyThemeTone = () => {
     const themeKey = getCurrentThemeKey();
     const isLumos = themeKey === 'lumos';
     const baseDustOpacity = isMobile ? 0.45 : 0.62;
     dustMat.opacity = isLumos ? baseDustOpacity * 0.45 : baseDustOpacity;
     hemi.intensity = isLumos ? 1.15 : 0.85;
-    targetBackdropOpacity = isLumos ? 0.34 : 0.54;
-    targetVeilOpacity = isLumos ? 0.24 : 0;
+    targetBackdropOpacity = 0.54;
+    targetVeilOpacity = 0;
     for (const l of lakeLanterns) {
       l.sp.material.opacity = isLumos ? 0.12 : 0.42;
     }
     for (const m of lakeMistSprites) {
       m.sp.material.opacity = isLumos ? 0.04 : 0.14;
     }
+
+    syncCandleAndBookTheme(isLumos);
 
     if (themeTextures[themeKey]) {
       setActiveBackdropTexture(themeTextures[themeKey]);
@@ -613,10 +680,10 @@ export function initMagicalAtmosphere() {
     }
     lumosVeilMat.opacity += (targetVeilOpacity - lumosVeilMat.opacity) * Math.min(1, dt * 4);
 
-    backdropGroup.position.x = -smoothMouseX * 0.55;
-    backdropGroup.position.y = -smoothMouseY * 0.35 + (scrollFrac - 0.5) * 1.15;
-    backdropGroup.rotation.y = smoothMouseX * 0.032;
-    backdropGroup.rotation.x = -smoothMouseY * 0.022;
+    backdropGroup.position.x = -smoothMouseX * 0.70;
+    backdropGroup.position.y = -smoothMouseY * 0.43 + (scrollFrac - 0.5) * 1.15;
+    backdropGroup.rotation.y = smoothMouseX * 0.041;
+    backdropGroup.rotation.x = -smoothMouseY * 0.028;
 
     for (const m of lakeMistSprites) {
       m.sp.position.x = m.baseX + Math.sin(t * 0.28 + m.phase) * 1.1;
@@ -632,19 +699,28 @@ export function initMagicalAtmosphere() {
     const showDesktopMarginProps = vw >= 1340;
     const showSideCandles = vw >= 1280;
 
+    const isLumos = getCurrentThemeKey() === 'lumos';
+
     // 1. Floating spellbook strictly in outer left desktop margin (omitted when gutter is narrow)
-    spellbook.book.visible = showDesktopMarginProps;
+    const useBlackBook = isLumos && Boolean(blackSpellbook);
+    spellbook.book.visible = showDesktopMarginProps && !useBlackBook;
+    if (blackSpellbook) {
+      blackSpellbook.visible = showDesktopMarginProps && useBlackBook;
+    }
     if (showDesktopMarginProps) {
       const bookPos = getMarginPosition(-1, -0.24, -1.6, 0.935);
-      spellbook.book.position.set(
-        bookPos.x,
-        bookPos.y + Math.sin(t * 1.15) * 0.22 + ((scrollNorm * 0.8) % 3.2) * 0.14,
-        bookPos.z
-      );
-      spellbook.book.rotation.y = 0.42 + Math.sin(t * 0.55) * 0.16;
-      spellbook.leftFlap.rotation.z = -0.18 + Math.sin(t * 2.4) * 0.18;
-      spellbook.rightFlap.rotation.z = 0.18 - Math.sin(t * 2.4 + 0.5) * 0.18;
-      spellbook.runeGlow.material.opacity = 0.34 + Math.sin(t * 2.8) * 0.12;
+      const bookY = bookPos.y + Math.sin(t * 1.15) * 0.22 + ((scrollNorm * 0.8) % 3.2) * 0.14;
+      const bookRotY = 0.42 + Math.sin(t * 0.55) * 0.16;
+      if (useBlackBook) {
+        blackSpellbook.position.set(bookPos.x, bookY, bookPos.z);
+        blackSpellbook.rotation.set(0.24, bookRotY, Math.sin(t * 0.8) * 0.06);
+      } else {
+        spellbook.book.position.set(bookPos.x, bookY, bookPos.z);
+        spellbook.book.rotation.y = bookRotY;
+        spellbook.leftFlap.rotation.z = -0.18 + Math.sin(t * 2.4) * 0.18;
+        spellbook.rightFlap.rotation.z = 0.18 - Math.sin(t * 2.4 + 0.5) * 0.18;
+        spellbook.runeGlow.material.opacity = 0.34 + Math.sin(t * 2.8) * 0.12;
+      }
     }
 
     // 2. Far-margin broomstick strictly in outer right desktop margin
@@ -663,7 +739,6 @@ export function initMagicalAtmosphere() {
     }
 
     // 3. Scattered Hogwarts Floating Candles (outer margins + deep background sky)
-    const isLumos = getCurrentThemeKey() === 'lumos';
     for (const c of candleInstances) {
       if (c.spec.mode === 'margin') {
         c.holder.visible = showSideCandles || vw < 900;
@@ -764,10 +839,168 @@ export function initMagicalAtmosphere() {
 }
 
 /**
- * Mount a 3D Tornado-Like Revolving Black Hole inside #blackhole-canvas
- * (in #marauders-map -> .year-spiral-dial). Features a pitch-black event horizon core,
- * photon ring, multi-layered 3D helical tornado spiral ribbons, swirling accretion
- * vortex, and inward-spiraling emerald-gold dust accelerating with window.__blackHoleScrollBoost.
+ * Create seamless procedural diamond snake-scale bump & roughness CanvasTextures.
+ * @returns {{ bumpTex: THREE.CanvasTexture, roughTex: THREE.CanvasTexture }}
+ */
+function createObsidianScaleTextures() {
+  const size = 256;
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = size;
+  bumpCanvas.height = size;
+  const bCtx = bumpCanvas.getContext('2d');
+
+  const roughCanvas = document.createElement('canvas');
+  roughCanvas.width = size;
+  roughCanvas.height = size;
+  const rCtx = roughCanvas.getContext('2d');
+
+  if (bCtx && rCtx) {
+    bCtx.fillStyle = '#181a1f';
+    bCtx.fillRect(0, 0, size, size);
+    rCtx.fillStyle = '#d4d4d8';
+    rCtx.fillRect(0, 0, size, size);
+
+    const cols = 8;
+    const rows = 8;
+    const cellW = size / cols;
+    const cellH = size / rows;
+
+    for (let row = -1; row <= rows; row += 1) {
+      const offsetX = row % 2 === 0 ? 0 : cellW * 0.5;
+      for (let col = -1; col <= cols; col += 1) {
+        const cx = col * cellW + offsetX;
+        const cy = row * cellH;
+        const hw = cellW * 0.52;
+        const hh = cellH * 0.62;
+
+        // Diamond scale bump gradient (bright raised center ridge, dark sutures)
+        const bGrad = bCtx.createRadialGradient(cx, cy - hh * 0.08, 1, cx, cy, hw);
+        bGrad.addColorStop(0, '#ffffff');
+        bGrad.addColorStop(0.58, '#a3a8b3');
+        bGrad.addColorStop(1, '#181a1f');
+
+        bCtx.beginPath();
+        bCtx.moveTo(cx, cy - hh);
+        bCtx.quadraticCurveTo(cx + hw * 0.85, cy - hh * 0.15, cx, cy + hh);
+        bCtx.quadraticCurveTo(cx - hw * 0.85, cy - hh * 0.15, cx, cy - hh);
+        bCtx.closePath();
+        bCtx.fillStyle = bGrad;
+        bCtx.fill();
+
+        bCtx.strokeStyle = '#0e1014';
+        bCtx.lineWidth = 1.6;
+        bCtx.stroke();
+
+        // Roughness map: glossy center ridge (#444) vs matte scale border (#ccc)
+        const rGrad = rCtx.createRadialGradient(cx, cy, 1, cx, cy, hw);
+        rGrad.addColorStop(0, '#424248');
+        rGrad.addColorStop(0.65, '#7c7e88');
+        rGrad.addColorStop(1, '#d4d4d8');
+
+        rCtx.beginPath();
+        rCtx.moveTo(cx, cy - hh);
+        rCtx.quadraticCurveTo(cx + hw * 0.85, cy - hh * 0.15, cx, cy + hh);
+        rCtx.quadraticCurveTo(cx - hw * 0.85, cy - hh * 0.15, cx, cy - hh);
+        rCtx.closePath();
+        rCtx.fillStyle = rGrad;
+        rCtx.fill();
+      }
+    }
+  }
+
+  const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+  bumpTex.wrapS = THREE.RepeatWrapping;
+  bumpTex.wrapT = THREE.RepeatWrapping;
+  bumpTex.repeat.set(20, 3);
+
+  const roughTex = new THREE.CanvasTexture(roughCanvas);
+  roughTex.wrapS = THREE.RepeatWrapping;
+  roughTex.wrapT = THREE.RepeatWrapping;
+  roughTex.repeat.set(20, 3);
+
+  return { bumpTex, roughTex };
+}
+
+/**
+ * Build a smooth tapered 3D tube BufferGeometry along a CatmullRomCurve3.
+ */
+function createTaperedSerpentBodyGeometry(curve, tubularSegments = 140, radialSegments = 18) {
+  const frames = curve.computeFrenetFrames(tubularSegments, false);
+  const positions = [];
+  const normals = [];
+  const uvs = [];
+  const indices = [];
+
+  const P = new THREE.Vector3();
+  const N = new THREE.Vector3();
+  const B = new THREE.Vector3();
+  const vertex = new THREE.Vector3();
+  const normal = new THREE.Vector3();
+
+  for (let i = 0; i <= tubularSegments; i += 1) {
+    const u = i / tubularSegments;
+    curve.getPointAt(u, P);
+    N.copy(frames.normals[i]);
+    B.copy(frames.binormals[i]);
+
+    // Neck -> muscular mid-body -> sharp tapered tail tip
+    let radius = 0.14;
+    if (u < 0.08) {
+      radius = 0.115 + (u / 0.08) * 0.045;
+    } else if (u < 0.42) {
+      radius = 0.16 + Math.sin(((u - 0.08) / 0.34) * (Math.PI / 2)) * 0.025;
+    } else {
+      const tailT = (u - 0.42) / 0.58;
+      radius = 0.185 * (1 - Math.pow(tailT, 1.45)) + 0.014;
+    }
+
+    for (let j = 0; j <= radialSegments; j += 1) {
+      const v = j / radialSegments;
+      const theta = v * Math.PI * 2;
+      const sinT = Math.sin(theta);
+      const cosT = -Math.cos(theta);
+
+      // Slight vertical flatten for realistic snake cross-section
+      normal.x = cosT * N.x + sinT * B.x;
+      normal.y = cosT * N.y + sinT * B.y;
+      normal.z = cosT * N.z + sinT * B.z;
+      normal.normalize();
+
+      vertex.x = P.x + radius * normal.x;
+      vertex.y = P.y + radius * normal.y;
+      vertex.z = P.z + radius * 0.88 * normal.z;
+
+      positions.push(vertex.x, vertex.y, vertex.z);
+      normals.push(normal.x, normal.y, normal.z);
+      uvs.push(u, v);
+    }
+  }
+
+  for (let i = 0; i < tubularSegments; i += 1) {
+    for (let j = 0; j < radialSegments; j += 1) {
+      const a = (radialSegments + 1) * i + j;
+      const b = (radialSegments + 1) * (i + 1) + j;
+      const c = (radialSegments + 1) * (i + 1) + (j + 1);
+      const d = (radialSegments + 1) * i + (j + 1);
+      indices.push(a, b, d);
+      indices.push(b, c, d);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setIndex(indices);
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  return geo;
+}
+
+/**
+ * Mount a realistic 3D Circular Black Serpent with Golden Eyes inside #blackhole-canvas
+ * (270x310 stage under "Let's go back in time"). Frames #map-current-year in the center,
+ * scales smoothly from 0.45 -> 1.18 via window.__marauderScrollProgress, and tilts subtly
+ * with pointermove.
  * @returns {{ destroy: () => void }}
  */
 export function initBlackHole3D() {
@@ -776,7 +1009,7 @@ export function initBlackHole3D() {
     return { destroy: () => {} };
   }
 
-  const renderer = createSafeRenderer(canvas, { alpha: true, toneMappingExposure: 1.22 });
+  const renderer = createSafeRenderer(canvas, { alpha: true, toneMappingExposure: 1.25 });
   if (!renderer) {
     return { destroy: () => {} };
   }
@@ -787,211 +1020,210 @@ export function initBlackHole3D() {
 
   const getSize = () => {
     const rect = canvas.getBoundingClientRect();
-    const s = Math.max(180, Math.round(Math.min(rect.width || 270, rect.height || 270)));
-    return { width: s, height: s };
+    return {
+      width: Math.max(180, Math.round(rect.width) || 270),
+      height: Math.max(200, Math.round(rect.height) || 310),
+    };
   };
   const initSize = getSize();
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 30);
-  camera.position.set(0, 1.35, 5.15);
-  camera.lookAt(0, -0.08, 0);
+  const camera = new THREE.PerspectiveCamera(40, initSize.width / initSize.height, 0.1, 30);
+  camera.position.set(0, 0.08, 4.95);
+  camera.lookAt(0, 0, 0);
   renderer.setSize(initSize.width, initSize.height, false);
 
-  const glowTex = createSoftGlowTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)', 64);
+  // Strong 3-Point Rim/Key Lighting so dark obsidian scales catch crisp specular highlights
+  const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x05070a, 0.78);
+  scene.add(hemiLight);
 
-  // Outer ambient gravitational glow
-  const outerHalo = new THREE.Sprite(
+  const silverKey = new THREE.DirectionalLight(0xf1f5f9, 2.35);
+  silverKey.position.set(-3.2, 4.2, 3.6);
+  scene.add(silverKey);
+
+  const goldRim = new THREE.DirectionalLight(0xffd46b, 1.55);
+  goldRim.position.set(3.6, -2.6, 2.9);
+  scene.add(goldRim);
+
+  const topRim = new THREE.DirectionalLight(0x94a3b8, 1.25);
+  topRim.position.set(0.4, 3.5, -3.2);
+  scene.add(topRim);
+
+  const goldEyePoint = new THREE.PointLight(0xffbe42, 1.85, 6.5, 1.5);
+  goldEyePoint.position.set(1.2, 1.0, 1.8);
+  scene.add(goldEyePoint);
+
+  const emeraldBackLight = new THREE.PointLight(0x10b981, 1.25, 7.5, 1.5);
+  emeraldBackLight.position.set(-1.5, -1.2, -1.6);
+  scene.add(emeraldBackLight);
+
+  const glowTex = createSoftGlowTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)', 64);
+  const { bumpTex, roughTex } = createObsidianScaleTextures();
+
+  const obsidianMat = new THREE.MeshStandardMaterial({
+    color: 0x080a0d,
+    metalness: 0.35,
+    roughness: 0.38,
+    bumpMap: bumpTex,
+    bumpScale: 0.048,
+    roughnessMap: roughTex,
+  });
+
+  const darkJawMat = new THREE.MeshStandardMaterial({
+    color: 0x0c0f14,
+    metalness: 0.3,
+    roughness: 0.44,
+  });
+
+  const goldEyeMat = new THREE.MeshStandardMaterial({
+    color: 0xffd452,
+    emissive: 0xffae19,
+    emissiveIntensity: 1.4,
+    roughness: 0.14,
+    metalness: 0.18,
+  });
+
+  const pupilMat = new THREE.MeshBasicMaterial({ color: 0x040507 });
+  const tongueMat = new THREE.MeshStandardMaterial({
+    color: 0x6e101c,
+    emissive: 0x2b050a,
+    emissiveIntensity: 0.4,
+    roughness: 0.35,
+  });
+
+  // Root Serpent Group (scaled 0.45 -> 1.18 via window.__marauderScrollProgress)
+  const serpentGroup = new THREE.Group();
+  serpentGroup.scale.setScalar(0.45);
+  scene.add(serpentGroup);
+
+  // Subtle emerald-gold mist halo behind the coil framing #map-current-year
+  const coilAura = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTex,
-      color: 0xd99b38,
+      color: 0x10b981,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.16,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
   );
-  outerHalo.scale.set(4.4, 4.4, 1);
-  outerHalo.position.z = -0.5;
-  scene.add(outerHalo);
+  coilAura.scale.set(3.4, 3.4, 1);
+  coilAura.position.z = -0.45;
+  serpentGroup.add(coilAura);
 
-  // Pitch-black Event Horizon Core
-  const horizonMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.56, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0x010205 })
-  );
-  scene.add(horizonMesh);
+  // Build Circular Ouroboros Coil Curve (leaves center cleanly open for #map-current-year)
+  const coilPts = [];
+  const coilSamples = 64;
+  const startAngle = Math.PI * 0.42; // Head perched near upper-right / top-right arc
+  const totalSpan = Math.PI * 2.12;
+  for (let i = 0; i <= coilSamples; i += 1) {
+    const f = i / coilSamples;
+    const ang = startAngle - f * totalSpan;
+    const radialWave = Math.sin(f * Math.PI * 5.0) * 0.055;
+    const r = 1.24 - f * 0.08 + radialWave;
+    const zWave = Math.sin(f * Math.PI * 6.0) * 0.13 + (f > 0.72 ? (f - 0.72) * 0.45 : 0);
+    coilPts.push(new THREE.Vector3(Math.cos(ang) * r, Math.sin(ang) * r, zWave));
+  }
+  const coilCurve = new THREE.CatmullRomCurve3(coilPts);
+  const bodyGeo = createTaperedSerpentBodyGeometry(coilCurve, isMobile ? 110 : 150, isMobile ? 14 : 18);
+  const bodyMesh = new THREE.Mesh(bodyGeo, obsidianMat);
+  serpentGroup.add(bodyMesh);
 
-  // Bright thin Photon Ring facing camera
-  const photonRingMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    uniforms: {
-      uTime: { value: 0 },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      varying vec2 vUv;
-      uniform float uTime;
-      void main() {
-        vec2 p = vUv * 2.0 - 1.0;
-        float r = length(p);
-        float ang = atan(p.y, p.x);
-        float ring = exp(-pow((r - 0.51) * 26.0, 2.0));
-        float shimmer = 0.84 + 0.16 * sin(ang * 8.0 - uTime * 4.2);
-        vec3 col = mix(vec3(0.92, 0.65, 0.24), vec3(1.0, 0.96, 0.84), ring);
-        float alpha = ring * shimmer * 0.96;
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-  const photonPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), photonRingMat);
-  photonPlane.lookAt(camera.position);
-  scene.add(photonPlane);
+  // Sculpted 3D Snake Head & Two Prominent Glowing Golden Eyes
+  const headPivot = new THREE.Group();
+  const headStartPt = coilCurve.getPointAt(0);
+  const neckTangent = coilCurve.getTangentAt(0).normalize();
+  // Head faces forward (-neckTangent) along the Ouroboros circle, tilted slightly toward viewer
+  const forwardDir = neckTangent.clone().negate();
+  headPivot.position.copy(headStartPt);
+  headPivot.lookAt(headStartPt.clone().add(forwardDir));
+  serpentGroup.add(headPivot);
 
-  // Tornado Vortex Group (tilted slightly toward viewer so 3D funnel depth reads clearly)
-  const vortexGroup = new THREE.Group();
-  vortexGroup.rotation.set(0.22, 0, -0.14);
-  scene.add(vortexGroup);
+  const headGroup = new THREE.Group();
+  headGroup.rotation.y = -0.18;
+  headGroup.rotation.x = -0.14;
+  headPivot.add(headGroup);
 
-  // Swirling Equatorial Accretion Vortex Disk
-  const accretionMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-    uniforms: {
-      uTime: { value: 0 },
-    },
-    vertexShader: `
-      varying vec3 vPos;
-      void main() {
-        vPos = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vPos;
-      uniform float uTime;
-      void main() {
-        float r = length(vPos.xy);
-        float normR = clamp((r - 0.62) / 1.48, 0.0, 1.0);
-        float ang = atan(vPos.y, vPos.x);
+  // Cranium dome
+  const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.18, 18, 14), obsidianMat);
+  cranium.scale.set(1.08, 0.74, 1.38);
+  cranium.position.set(0, 0.03, 0.06);
+  headGroup.add(cranium);
 
-        float spiral1 = sin(ang * 4.0 - r * 11.0 + uTime * 3.8);
-        float spiral2 = cos(ang * 7.0 - r * 18.0 + uTime * 5.6);
-        float turbulence = 0.55 + 0.26 * spiral1 + 0.16 * spiral2;
+  // Tapered Viper Snout
+  const snout = new THREE.Mesh(new THREE.ConeGeometry(0.155, 0.34, 12), obsidianMat);
+  snout.rotation.x = Math.PI / 2;
+  snout.scale.set(0.96, 1.0, 0.54);
+  snout.position.set(0, 0.015, 0.27);
+  headGroup.add(snout);
 
-        float doppler = 0.8 + 0.25 * cos(ang + 0.5);
-        float innerFade = smoothstep(0.0, 0.08, normR);
-        float outerFade = 1.0 - smoothstep(0.3, 1.0, normR);
+  // Sculpted Lower Jaw
+  const lowerJaw = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.3, 10), darkJawMat);
+  lowerJaw.rotation.x = Math.PI / 2;
+  lowerJaw.scale.set(0.92, 1.0, 0.36);
+  lowerJaw.position.set(0, -0.055, 0.24);
+  headGroup.add(lowerJaw);
 
-        vec3 hotCore = vec3(1.0, 0.95, 0.80);
-        vec3 goldPlasma = vec3(0.92, 0.66, 0.24);
-        vec3 emeraldEdge = vec3(0.10, 0.62, 0.44);
-        vec3 col = mix(hotCore, goldPlasma, smoothstep(0.04, 0.46, normR));
-        col = mix(col, emeraldEdge, smoothstep(0.58, 1.0, normR));
+  // Prominent Brow Ridges + Glowing Golden Eyes + Crisp Vertical Slit Pupils
+  for (const side of [-1, 1]) {
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.038, 0.16), obsidianMat);
+    brow.position.set(side * 0.125, 0.088, 0.17);
+    brow.rotation.set(0.16, side * -0.22, side * -0.28);
+    headGroup.add(brow);
 
-        float alpha = innerFade * outerFade * clamp(turbulence, 0.0, 1.2) * doppler * 0.88;
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
+    const eyeSocket = new THREE.Group();
+    eyeSocket.position.set(side * 0.125, 0.042, 0.19);
+    eyeSocket.rotation.y = side * 0.38;
+    headGroup.add(eyeSocket);
 
-  const accretionDisk = new THREE.Mesh(
-    new THREE.RingGeometry(0.62, 2.1, 96, 2),
-    accretionMat
-  );
-  accretionDisk.rotation.x = -Math.PI / 2;
-  vortexGroup.add(accretionDisk);
+    const eyeBall = new THREE.Mesh(new THREE.SphereGeometry(0.056, 16, 14), goldEyeMat);
+    eyeBall.scale.set(0.75, 1.0, 0.95);
+    eyeSocket.add(eyeBall);
 
-  // Multi-layered 3D Helical Tornado Spiral Ribbons pulling inward toward the dark core
-  const ribbonGroup = new THREE.Group();
-  vortexGroup.add(ribbonGroup);
+    // Crisp vertical slit pupil
+    const pupil = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.082, 0.024), pupilMat);
+    pupil.position.set(side * 0.016, 0, 0.044);
+    eyeSocket.add(pupil);
 
-  const ribbonSpecs = [
-    { turns: 2.6, yStart: 1.08, yEnd: -0.05, rStart: 1.95, rEnd: 0.6, thickness: 0.028, color: 0xe8c86b, opacity: 0.72, phase: 0 },
-    { turns: 2.8, yStart: 0.92, yEnd: -0.1, rStart: 1.78, rEnd: 0.58, thickness: 0.022, color: 0x34d399, opacity: 0.62, phase: (Math.PI * 2) / 5 },
-    { turns: 2.4, yStart: 0.75, yEnd: -0.04, rStart: 1.65, rEnd: 0.62, thickness: 0.024, color: 0xfff0c2, opacity: 0.68, phase: (Math.PI * 4) / 5 },
-    { turns: 2.7, yStart: -0.95, yEnd: 0.04, rStart: 1.82, rEnd: 0.6, thickness: 0.024, color: 0xd99b38, opacity: 0.6, phase: (Math.PI * 6) / 5 },
-    { turns: 2.5, yStart: -0.78, yEnd: 0.02, rStart: 1.62, rEnd: 0.58, thickness: 0.02, color: 0x10b981, opacity: 0.54, phase: (Math.PI * 8) / 5 },
-  ];
+    // Tiny bright specular catchlight
+    const catchlight = new THREE.Mesh(
+      new THREE.SphereGeometry(0.01, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0xfff9db })
+    );
+    catchlight.position.set(side * 0.012, 0.022, 0.05);
+    eyeSocket.add(catchlight);
 
-  ribbonSpecs.forEach((spec) => {
-    const pts = [];
-    const steps = 64;
-    for (let i = 0; i <= steps; i += 1) {
-      const f = i / steps;
-      const easeR = Math.pow(1 - f, 0.75);
-      const r = spec.rEnd + (spec.rStart - spec.rEnd) * easeR;
-      const y = spec.yStart + (spec.yEnd - spec.yStart) * Math.pow(f, 0.85);
-      const ang = spec.phase + f * Math.PI * 2 * spec.turns;
-      pts.push(new THREE.Vector3(Math.cos(ang) * r, y, Math.sin(ang) * r));
-    }
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 68, spec.thickness, 6, false),
-      new THREE.MeshBasicMaterial({
-        color: spec.color,
+    // Subtle golden eye glow halo
+    const eyeGlow = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: glowTex,
+        color: 0xffd452,
         transparent: true,
-        opacity: spec.opacity,
+        opacity: 0.42,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       })
     );
-    ribbonGroup.add(tube);
-  });
-
-  // Inward-Spiraling 3D Tornado Dust & Emerald-Gold Spark Particles
-  const dustCount = isMobile ? 115 : 250;
-  const bhPos = new Float32Array(dustCount * 3);
-  const bhCol = new Float32Array(dustCount * 3);
-  const bhParticles = [];
-
-  for (let i = 0; i < dustCount; i += 1) {
-    const tNorm = Math.random();
-    const r = 0.64 + tNorm * 1.45;
-    const angle = Math.random() * Math.PI * 2;
-    const funnelSign = i % 3 === 0 ? -1 : 1;
-    const funnelH = funnelSign * Math.pow(tNorm, 1.35) * (0.25 + Math.random() * 0.9);
-    bhParticles.push({
-      r,
-      angle,
-      funnelSign,
-      heightScale: 0.25 + Math.random() * 0.9,
-      speed: 0.85 + Math.random() * 0.7,
-    });
-    bhPos[i * 3] = Math.cos(angle) * r;
-    bhPos[i * 3 + 1] = funnelH;
-    bhPos[i * 3 + 2] = Math.sin(angle) * r;
-
-    const isGold = i % 3 !== 0;
-    bhCol[i * 3] = isGold ? 1.0 : 0.22;
-    bhCol[i * 3 + 1] = isGold ? 0.85 : 0.88;
-    bhCol[i * 3 + 2] = isGold ? 0.46 : 0.62;
+    eyeGlow.scale.set(0.24, 0.24, 1);
+    eyeGlow.position.set(side * 0.01, 0, 0.05);
+    eyeSocket.add(eyeGlow);
   }
 
-  const bhGeo = new THREE.BufferGeometry();
-  bhGeo.setAttribute('position', new THREE.BufferAttribute(bhPos, 3));
-  bhGeo.setAttribute('color', new THREE.BufferAttribute(bhCol, 3));
-  const bhPoints = new THREE.Points(
-    bhGeo,
-    new THREE.PointsMaterial({
-      map: glowTex,
-      size: 0.12,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.88,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-  );
-  vortexGroup.add(bhPoints);
+  // Subtle Dark/Crimson Forked Tongue
+  const tonguePivot = new THREE.Group();
+  tonguePivot.position.set(0, -0.025, 0.4);
+  headGroup.add(tonguePivot);
+
+  const tongueStem = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.012, 0.15, 6), tongueMat);
+  tongueStem.rotation.x = Math.PI / 2;
+  tongueStem.position.z = 0.06;
+  tonguePivot.add(tongueStem);
+
+  for (const side of [-1, 1]) {
+    const fork = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.08, 5), tongueMat);
+    fork.rotation.x = Math.PI / 2;
+    fork.rotation.z = side * -0.45;
+    fork.position.set(side * 0.018, -0.005, 0.155);
+    tonguePivot.add(fork);
+  }
 
   renderer.render(scene, camera);
 
@@ -1000,6 +1232,8 @@ export function initBlackHole3D() {
     const destroyReduced = () => {
       if (disposed) return;
       disposed = true;
+      bumpTex.dispose();
+      roughTex.dispose();
       glowTex.dispose();
       disposeRenderer(renderer, scene, { loseContext: true });
     };
@@ -1007,9 +1241,25 @@ export function initBlackHole3D() {
     return { destroy: destroyReduced };
   }
 
+  // Subtle 3D tilt on pointermove
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+  let smoothMouseX = 0;
+  let smoothMouseY = 0;
+
+  const onPointerMove = (e) => {
+    const vw = Math.max(1, window.innerWidth);
+    const vh = Math.max(1, window.innerHeight);
+    targetMouseX = (e.clientX / vw) * 2 - 1;
+    targetMouseY = -((e.clientY / vh) * 2 - 1);
+  };
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+
   const onResize = () => {
     if (disposed) return;
     const { width, height } = getSize();
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
     renderer.setPixelRatio(getCappedPixelRatio());
     renderer.setSize(width, height, false);
   };
@@ -1018,7 +1268,8 @@ export function initBlackHole3D() {
   let isVisible = true;
   let rafId = null;
   let lastTime = performance.now();
-  let swirlPhase = 0;
+  let spinPhase = 0;
+  let smoothProgress = Math.max(0, Math.min(1, Number(window.__marauderScrollProgress) || 0));
   let smoothBoost = 0;
 
   const tick = (now) => {
@@ -1029,37 +1280,37 @@ export function initBlackHole3D() {
 
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
+    const t = now * 0.001;
+
+    // Scroll-driven 3D scaling (0.45 small at start -> 1.18 large at bottom)
+    const rawProgress = Math.max(0, Math.min(1, Number(window.__marauderScrollProgress) || 0));
+    smoothProgress += (rawProgress - smoothProgress) * Math.min(1, dt * 6.5);
+    const targetScale = 0.45 + smoothProgress * (1.18 - 0.45);
+    serpentGroup.scale.setScalar(targetScale);
 
     const rawBoost = Number(window.__blackHoleScrollBoost) || 0;
-    smoothBoost += (Math.min(5.0, Math.max(0, rawBoost)) - smoothBoost) * Math.min(1, dt * 6);
-    const speedFactor = 1 + smoothBoost * 2.4;
-    swirlPhase += dt * speedFactor;
+    smoothBoost += (Math.min(4.5, Math.max(0, rawBoost)) - smoothBoost) * Math.min(1, dt * 6);
+    spinPhase += dt * (0.42 + smoothBoost * 0.95);
 
-    photonRingMat.uniforms.uTime.value = swirlPhase;
-    accretionMat.uniforms.uTime.value = swirlPhase;
+    smoothMouseX += (targetMouseX - smoothMouseX) * Math.min(1, dt * 4.5);
+    smoothMouseY += (targetMouseY - smoothMouseY) * Math.min(1, dt * 4.5);
 
-    // Constant tornado revolution of the 3D funnel ribbons around the dark core
-    ribbonGroup.rotation.y = -swirlPhase * 1.35;
-    vortexGroup.rotation.y = Math.sin(swirlPhase * 0.35) * 0.12;
+    // Smooth Ouroboros rotation + gentle 3D breathing + pointer parallax tilt
+    serpentGroup.rotation.z = -spinPhase * 0.55;
+    serpentGroup.rotation.x = smoothMouseY * 0.24 + Math.sin(t * 0.95) * 0.1;
+    serpentGroup.rotation.y = smoothMouseX * 0.28 + Math.cos(t * 0.75) * 0.12;
 
-    // Update inward-spiraling 3D tornado dust & emerald-gold sparks
-    for (let i = 0; i < dustCount; i += 1) {
-      const p = bhParticles[i];
-      const keplerOmega = (p.speed * speedFactor) / Math.pow(Math.max(0.62, p.r), 1.3);
-      p.angle += keplerOmega * dt;
-      p.r -= dt * (0.14 * speedFactor);
-      if (p.r < 0.6) {
-        p.r = 1.92 + Math.random() * 0.25;
-        p.angle = Math.random() * Math.PI * 2;
-      }
-      const tNorm = Math.max(0, (p.r - 0.62) / 1.48);
-      bhPos[i * 3] = Math.cos(p.angle) * p.r;
-      bhPos[i * 3 + 1] = p.funnelSign * Math.pow(tNorm, 1.35) * p.heightScale;
-      bhPos[i * 3 + 2] = Math.sin(p.angle) * p.r;
-    }
-    bhGeo.attributes.position.needsUpdate = true;
+    // Subtle lifelike head sway, golden eye pulse & forked tongue flick
+    headGroup.rotation.z = Math.sin(t * 1.4) * 0.06;
+    goldEyeMat.emissiveIntensity = 1.35 + Math.sin(t * 2.8) * 0.25;
+    const flick = Math.max(0, Math.sin(t * 2.9));
+    tonguePivot.scale.z = 0.75 + Math.pow(flick, 8) * 0.7;
 
-    outerHalo.material.opacity = 0.3 + Math.sin(swirlPhase * 2) * 0.04 + Math.min(0.2, smoothBoost * 0.05);
+    goldEyePoint.position.set(
+      Math.cos(serpentGroup.rotation.z + 1.2) * 1.3,
+      Math.sin(serpentGroup.rotation.z + 1.2) * 1.3,
+      1.9
+    );
 
     renderer.render(scene, camera);
     rafId = window.requestAnimationFrame(tick);
@@ -1081,8 +1332,11 @@ export function initBlackHole3D() {
     disposed = true;
     if (rafId !== null) window.cancelAnimationFrame(rafId);
     stopVis();
+    window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', onResize);
     window.removeEventListener('pagehide', destroy);
+    bumpTex.dispose();
+    roughTex.dispose();
     glowTex.dispose();
     disposeRenderer(renderer, scene, { loseContext: true });
   };

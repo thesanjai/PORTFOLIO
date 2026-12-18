@@ -64,6 +64,7 @@ export function initPortrait() {
   let currentX = 0;
   let currentY = 0;
   let rafId = null;
+  let isVisible = true;
   let lastPointerMoveTime = 0;
   let isGlancing = false;
   let glanceTimeoutId = null;
@@ -72,33 +73,35 @@ export function initPortrait() {
   img.style.willChange = 'transform';
 
   function applyTransforms() {
+    rafId = null;
+    if (!isVisible || document.hidden) return;
+
     currentX += (targetX - currentX) * 0.14;
     currentY += (targetY - currentY) * 0.14;
 
+    const t = performance.now() * 0.001;
+    const breatheScale = (1.038 + Math.sin(t * 1.15) * 0.012).toFixed(4);
+    const swayX = Math.sin(t * 0.72) * 2.4;
+    const swayY = Math.cos(t * 0.95) * 1.8;
+    const swayRot = (Math.sin(t * 0.58) * 0.55).toFixed(2);
+
     const rotateY = (currentX * 5.5).toFixed(2);
     const rotateX = (-currentY * 4.5).toFixed(2);
-    const imgShiftX = (-currentX * 6).toFixed(2);
-    const imgShiftY = (-currentY * 5).toFixed(2);
+    const imgShiftX = (-currentX * 6 + swayX).toFixed(2);
+    const imgShiftY = (-currentY * 5 + swayY).toFixed(2);
 
     card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    img.style.transform = `translate3d(${imgShiftX}px, ${imgShiftY}px, 0) scale(1.035)`;
+    img.style.transform = `translate3d(${imgShiftX}px, ${imgShiftY}px, 0) rotate(${swayRot}deg) scale(${breatheScale})`;
 
     const glintX = (50 + currentX * 28).toFixed(1);
     const glintY = (32 + currentY * 24).toFixed(1);
     glint.style.background = `radial-gradient(circle at ${glintX}% ${glintY}%, rgba(255, 224, 150, 0.24), rgba(212, 175, 55, 0.06) 42%, transparent 72%)`;
 
-    const settled =
-      Math.abs(targetX - currentX) < 0.005 && Math.abs(targetY - currentY) < 0.005;
-
-    if (!settled) {
-      rafId = window.requestAnimationFrame(applyTransforms);
-    } else {
-      rafId = null;
-    }
+    rafId = window.requestAnimationFrame(applyTransforms);
   }
 
   function scheduleTick() {
-    if (rafId === null) {
+    if (rafId === null && isVisible && !document.hidden) {
       rafId = window.requestAnimationFrame(applyTransforms);
     }
   }
@@ -158,10 +161,31 @@ export function initPortrait() {
   heroSection.addEventListener('pointerleave', resetPose, { passive: true });
   window.addEventListener('blur', resetPose);
 
+  const onVisibilityChange = () => {
+    if (!document.hidden && isVisible) scheduleTick();
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  let observer = null;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) scheduleTick();
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(frame);
+  }
+
+  scheduleTick();
+
   return () => {
     if (rafId !== null) window.cancelAnimationFrame(rafId);
     window.clearInterval(glanceIntervalId);
     if (glanceTimeoutId !== null) window.clearTimeout(glanceTimeoutId);
+    observer?.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     heroSection.removeEventListener('pointermove', handlePointerMove);
     heroSection.removeEventListener('pointerleave', resetPose);
     window.removeEventListener('blur', resetPose);
