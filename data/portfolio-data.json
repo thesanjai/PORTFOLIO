@@ -788,14 +788,69 @@
         "category": "udemy",
         "image": "assets/certificates/c-programming.png",
         "webp": "assets/certificates/c-programming.webp"
+      },
+      {
+        "id": "agentic-ai-udemy",
+        "title": "Complete Agentic AI Bootcamp With LangGraph and Langchain",
+        "issuer": "Udemy",
+        "date": null,
+        "score": null,
+        "credentialId": null,
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/agentic-ai.jpg",
+        "webp": "assets/certificates/agentic-ai.jpg"
+      },
+      {
+        "id": "mcp-bootcamp-udemy",
+        "title": "Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP",
+        "issuer": "Udemy",
+        "date": null,
+        "score": null,
+        "credentialId": null,
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/next-gen-ai-agents-with-mcp.jpg",
+        "webp": "assets/certificates/next-gen-ai-agents-with-mcp.jpg"
+      },
+      {
+        "id": "mlops-bootcamp-udemy",
+        "title": "Complete MLOps Bootcamp With 10+ End To End ML Projects",
+        "issuer": "Udemy",
+        "date": null,
+        "score": null,
+        "credentialId": null,
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/mlops.jpg",
+        "webp": "assets/certificates/mlops.jpg"
+      },
+      {
+        "id": "generative-ai-udemy",
+        "title": "Complete Generative AI Course With Langchain and Huggingface",
+        "issuer": "Udemy",
+        "date": null,
+        "score": null,
+        "credentialId": null,
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/generative-ai.jpg",
+        "webp": "assets/certificates/generative-ai.jpg"
+      },
+      {
+        "id": "ds-ml-dl-nlp-udemy",
+        "title": "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
+        "issuer": "Udemy",
+        "date": null,
+        "score": null,
+        "credentialId": null,
+        "credits": null,
+        "category": "udemy",
+        "image": "assets/certificates/ds-ml-dl-nlp.jpg",
+        "webp": "assets/certificates/ds-ml-dl-nlp.jpg"
       }
     ],
     "other": [
-      "Complete Agentic AI Bootcamp With LangGraph and Langchain",
-      "Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP",
-      "Complete MLOps Bootcamp With 10+ End To End ML Projects",
-      "Complete Generative AI Course With Langchain and Huggingface",
-      "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
       "DCA - Diploma in Computer Application (NCC Computer Education, Accredited by Govt. of India)",
       "Hindi Praveen (Uttarardh) (Central Hindi Directorate, Govt. of India)"
     ]
