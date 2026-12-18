@@ -423,6 +423,23 @@
   ],
   "projects": [
     {
+      "id": "clear-contacts",
+      "title": "Clear Contacts | Privacy-First Android Bulk Contact Cleaner",
+      "category": "fullstack",
+      "categoryLabel": "Full-Stack",
+      "spellTag": "Evanesco",
+      "shortDescription": "Zero-network, 100% on-device Android bulk contact cleaner and manager built with Flutter, Kotlin, and Drift/SQLite.",
+      "bullets": [
+        "Engineered a 100% on-device privacy-first Android app with zero internet permissions, no analytics, and no cloud uploads—keeping all contact filtering, deduplication, and backups local.",
+        "Built a 30-day encrypted Recycle Bin using Drift (SQLite) that snapshots deleted contacts by operation batch with countdown timers, individual/batch restoration, and immediate undo.",
+        "Implemented smart filters (no name, no phone, staleness 6m–3y, account source), canonical 10-digit duplicate detection, and a custom Kotlin SAF plugin (`clear_contacts_platform`) for exporting/restoring vCard (.vcf), CSV, and PDF backups."
+      ],
+      "techStack": ["Flutter (Material 3)", "Kotlin", "Drift / SQLite", "Provider", "go_router", "Android SAF"],
+      "metrics": ["100% On-Device", "30-Day Recycle Bin", "vCard / CSV / PDF"],
+      "links": {},
+      "todos": []
+    },
+    {
       "id": "secret-chat",
       "title": "Secret Chat | Real-Time Anonymous Chat Application",
       "category": "fullstack",
